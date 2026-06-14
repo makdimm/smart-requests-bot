@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-модератор UGC-контента — SmartBot</title>
+<meta name="description" content="Проверка фото и текста: мат, нагота, спам. 10K проверок мгновенно.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="AI-модератор UGC-контента — SmartBot">
+<meta property="og:description" content="Проверка фото и текста: мат, нагота, спам. 10K проверок мгновенно.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartBot">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI-модератор UGC-контента — SmartBot">
+<meta name="twitter:description" content="Проверка фото и текста: мат, нагота, спам. 10K проверок мгновенно.">
+<link rel="canonical" href="https://smartbot.by/automations/ai-moderation.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#07070e;--bg-card:#0e0e1a;--bg-card2:#121223;
+    --border:#1e1e38;--border-light:#2a2a48;
+    --text:#e2e4f0;--text-dim:#7b7d9a;
+    --accent:#4f6ef6;--accent2:#8b5cf6;--accent3:#06b6d4;
+    --green:#10b981;--green2:#34d399;
+    --radius:16px;--radius-sm:10px;--radius-lg:24px;
+  }
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    -webkit-font-smoothing:antialiased;min-height:100vh;
+  }
+  .container{max-width:900px;margin:0 auto;padding:0 24px}
+  
+  /* Back */
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:.88rem;margin:32px 0 0;transition:color .2s}
+  .back:hover{color:var(--text)}
+  
+  /* Hero */
+  .detail-hero{padding:60px 0 40px;text-align:center;border-bottom:1px solid var(--border);margin-bottom:48px}
+  .detail-emoji{font-size:4rem;margin-bottom:16px}
+  .detail-hero h1{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:12px;letter-spacing:-.015em}
+  .detail-hero .subtitle{color:var(--text-dim);font-size:1.1rem;max-width:600px;margin:0 auto 24px;line-height:1.65}
+  .detail-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .detail-tag{
+    padding:6px 14px;border-radius:100px;font-size:.8rem;font-weight:600;
+    background:rgba(79,110,246,.1);color:#7b9cf6;border:1px solid rgba(79,110,246,.15);
+  }
+  .detail-tag.price{background:rgba(16,185,129,.1);color:var(--green2);border-color:rgba(16,185,129,.2)}
+  .detail-tag.real{background:rgba(16,185,129,.12);color:var(--green2);border-color:rgba(16,185,129,.2)}
+  
+  /* Sections */
+  .section{margin-bottom:48px}
+  .section h2{font-size:1.5rem;margin-bottom:16px;letter-spacing:-.01em}
+  .section h2 span{background:linear-gradient(135deg,#60a5fa,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  
+  /* Features */
+  .features{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:600px){.features{grid-template-columns:1fr}}
+  .features li{
+    padding:14px 18px;background:var(--bg-card);border:1px solid var(--border);
+    border-radius:var(--radius-sm);font-size:.92rem;display:flex;align-items:center;gap:10px;
+  }
+  .features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+  
+  /* How */
+  .how-box{
+    background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:28px;font-size:.95rem;line-height:1.7;color:var(--text-dim);
+    position:relative;overflow:hidden;
+  }
+  .how-box::before{
+    content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;
+    background:radial-gradient(circle,rgba(79,110,246,.08),transparent 70%);
+    pointer-events:none;
+  }
+  
+  /* CTA */
+  .cta-box{
+    text-align:center;padding:48px 24px;margin:48px 0 64px;
+    background:linear-gradient(135deg,rgba(79,110,246,.06),rgba(139,92,246,.06));
+    border:1px solid rgba(79,110,246,.18);border-radius:var(--radius-lg);
+  }
+  .cta-box h2{font-size:1.5rem;margin-bottom:8px}
+  .cta-box p{color:var(--text-dim);margin-bottom:24px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:14px 32px;
+    border-radius:var(--radius-sm);font-weight:600;font-size:.95rem;
+    text-decoration:none;cursor:pointer;border:none;font-family:inherit;
+    background:linear-gradient(135deg,var(--accent),#6366f1);
+    color:#fff;box-shadow:0 0 30px rgba(79,110,246,.25);
+    transition:all .3s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(79,110,246,.4)}
+  
+  /* Form */
+  .detail-form{display:flex;flex-direction:column;gap:12px;max-width:400px;margin:0 auto}
+  .detail-form input,.detail-form textarea{
+    width:100%;padding:13px 16px;border-radius:var(--radius-sm);
+    background:var(--bg);border:1px solid var(--border);
+    color:var(--text);font-family:inherit;font-size:.92rem;outline:none;
+    transition:border-color .3s
+  }
+  .detail-form input:focus,.detail-form textarea:focus{border-color:var(--accent)}
+  .detail-form textarea{resize:vertical;min-height:80px}
+  .detail-form .btn{width:100%;justify-content:center}
+  .detail-success{display:none;text-align:center;padding:20px;animation:successIn .5s cubic-bezier(.33,1,.68,1)}
+  .detail-success h3{font-size:1.2rem;margin-bottom:6px}
+  .detail-success p{color:var(--text-dim);font-size:.9rem}
+  @keyframes successIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="/" class="back">← Назад к проектам</a>
+  <div class="detail-hero">
+    <div class="detail-emoji">🛡</div>
+    <h1>AI-модератор UGC-контента</h1>
+    <p class="subtitle">Проверка фото и текста: мат, нагота, спам. 10K проверок мгновенно.</p>
+    <div class="detail-tags">
+      <span class="detail-tag solution">Безопасность</span>
+      <span class="detail-tag">GPT-5.5 • Gemini 3 Pro • Clarifai</span>
+    </div>
+  </div>
+  
+  <div class="section">
+    <h2><span>Возможности</span></h2>
+    <ul class="features">
+            <li>Проверка фото и видео</li>
+      <li>Детект мата и токсичности</li>
+      <li>Поиск чужих брендов и лого</li>
+      <li>Анти-спам фильтр</li>
+      <li>10K+ проверок в минуту</li>
+      <li>Кастомные правила модерации</li>
+    </ul>
+  </div>
+  
+  <div class="section">
+    <h2><span>Как это работает</span></h2>
+    <div class="how-box">Пользователь загружает фото → AI проверяет: мат, нагота, чужие бренды, спам. 10 000 проверок в минуту. Ручной модератор проверяет 100 в час. Разница — 6000x.</div>
+  </div>
+  
+  <div class="cta-box">
+    <h2>Заинтересовало?</h2>
+    <p>Оставьте заявку — обсудим задачу и подберём решение</p>
+    <form class="detail-form" id="detailForm" onsubmit="submitDetailForm(event)">
+      <input type="text" name="name" placeholder="Ваше имя" required>
+      <input type="text" name="contact" placeholder="Telegram или телефон" required>
+      <textarea name="message" placeholder="Что нужно сделать?" rows="3" required></textarea>
+      <button type="submit" class="btn">🚀 Отправить заявку</button>
+    </form>
+    <div class="detail-success" id="detailSuccess">
+      <h3>✅ Заявка отправлена!</h3>
+      <p>Свяжемся с вами в течение часа.</p>
+    </div>
+  </div>
+</div>
+<script>
+async function submitDetailForm(e){
+  e.preventDefault();
+  var f=document.getElementById('detailForm');
+  var btn=f.querySelector('button');
+  btn.textContent='Отправка...';btn.disabled=true;
+  try{
+    var r=await fetch('/api/contact',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        name:f.name.value.trim(),
+        contact:f.contact.value.trim(),
+        message:f.message.value.trim(),
+        project:document.title.replace(' — BotForge','')
+      })
+    });
+    if(r.ok){f.style.display='none';document.getElementById('detailSuccess').style.display='block'}
+    else{alert('Ошибка отправки. Попробуйте ещё раз.')}
+  }catch(e){alert('Ошибка сети. Попробуйте позже.')}
+  btn.textContent='🚀 Отправить заявку';btn.disabled=false;
+}
+</script>
+</body>
+</html>

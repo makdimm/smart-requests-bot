@@ -1,0 +1,9 @@
+services:
+  landing:
+    build: .
+    container_name: smartbot-landing
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    env_file:
+      - .env
