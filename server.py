@@ -1,108 +1,166 @@
-import http.server
+"""
+SmartBot landing — FastAPI + uvicorn.
+Статика, API заявок, Telegram-уведомления.
+Работает 24/7 без падений.
+"""
 import json
 import os
-import asyncio
+import re
 from datetime import datetime
+from pathlib import Path
 
-# Docker-совместимый путь
-ROOT = os.path.dirname(os.path.abspath(__file__))
-SUBMISSIONS_FILE = os.path.join(ROOT, "submissions.json")
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
 
-# Telegram bot config
+app = FastAPI(title="SmartBot Landing", docs_url=None, redoc_url=None)
+
+ROOT = Path(__file__).parent
+SUBMISSIONS_FILE = ROOT / "submissions.json"
+
+# Telegram config
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_ADMIN_ID = os.getenv("TELEGRAM_ADMIN_ID", "7653823001")
 
+# CORS — открыто для формы с любого домена
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-def send_telegram_notification(entry: dict):
-    """Отправка уведомления о заявке в Telegram (асинхронно)"""
-    if not TELEGRAM_BOT_TOKEN:
-        return
+# Разрешённые расширения для статики
+SAFE_EXTENSIONS = {
+    ".html", ".css", ".js", ".json", ".xml",
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico",
+    ".woff", ".woff2", ".ttf", ".otf",
+    ".txt", ".csv", ".pdf", ".webmanifest",
+    ".mp4", ".webm",
+}
 
-    text = (
-        f"📩 <b>Новая заявка с сайта!</b>\n\n"
-        f"👤 <b>Имя:</b> {entry['name']}\n"
-        f"📞 <b>Контакты:</b> {entry['contact']}\n"
-        f"💬 <b>Сообщение:</b> {entry['message']}\n"
-        f"📁 <b>Проект:</b> {entry.get('project', '—')}\n"
-        f"🕐 <b>Время:</b> {entry['timestamp']}"
-    )
-    
-    try:
-        import urllib.request
-        payload = json.dumps({
-            "chat_id": TELEGRAM_ADMIN_ID,
-            "text": text,
-            "parse_mode": "HTML"
-        }).encode()
-        req = urllib.request.Request(
-            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
-            data=payload,
-            headers={"Content-Type": "application/json"}
-        )
-        urllib.request.urlopen(req, timeout=10)
-    except Exception as e:
-        print(f"Telegram notify error: {e}")
+# Файлы и папки, которые НЕ отдаём
+BLOCKED_PREFIXES = {
+    "server.py", "contact_api.py", "generate_pages.py", "Dockerfile",
+    "docker-compose.yml", ".env", ".gitignore", "README.md",
+    ".git", "__pycache__",
+}
 
 
-class Handler(http.server.SimpleHTTPRequestHandler):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=ROOT, **kwargs)
+def _is_safe_path(path: str) -> bool:
+    """Проверка, что файл можно отдать клиенту."""
+    # Не отдаём служебные файлы
+    if any(path.startswith(p) or path == p for p in BLOCKED_PREFIXES):
+        return False
+    # Только безопасные расширения
+    ext = Path(path).suffix.lower()
+    return ext in SAFE_EXTENSIONS
 
-    def do_OPTIONS(self):
-        self.send_response(200)
-        self.send_header('Access-Control-Allow-Origin', '*')
-        self.send_header('Access-Control-Allow-Methods', 'POST, OPTIONS')
-        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
-        self.end_headers()
 
-    def do_POST(self):
-        if self.path != '/api/contact':
-            self.send_response(404)
-            self.end_headers()
-            return
+# ─── Pydantic модели ───────────────────────────────────────────────
+class ContactForm(BaseModel):
+    name: str = "—"
+    contact: str = "—"
+    message: str = "—"
+    project: str = ""
 
+
+# ─── API ────────────────────────────────────────────────────────────
+@app.post("/api/contact")
+async def handle_contact(form: ContactForm):
+    entry = {
+        "name": form.name,
+        "contact": form.contact,
+        "message": form.message,
+        "project": form.project or "",
+        "timestamp": datetime.now().isoformat(),
+    }
+
+    # Save to submissions.json
+    submissions = []
+    if SUBMISSIONS_FILE.exists():
         try:
-            content_length = int(self.headers.get('Content-Length', 0))
-            body = self.rfile.read(content_length)
-            data = json.loads(body)
-        except:
-            self.send_response(400)
-            self.end_headers()
-            return
-
-        entry = {
-            "name": data.get('name', '—'),
-            "contact": data.get('contact', '—'),
-            "message": data.get('message', '—'),
-            "project": data.get('project', ''),
-            "timestamp": datetime.now().isoformat()
-        }
-
-        # Save submissions
-        submissions = []
-        if os.path.exists(SUBMISSIONS_FILE):
-            with open(SUBMISSIONS_FILE, encoding='utf-8') as f:
+            with open(SUBMISSIONS_FILE, encoding="utf-8") as f:
                 submissions = json.load(f)
-        submissions.append(entry)
-        with open(SUBMISSIONS_FILE, 'w', encoding='utf-8') as f:
-            json.dump(submissions, f, ensure_ascii=False, indent=2)
+        except (json.JSONDecodeError, OSError):
+            submissions = []
+    submissions.append(entry)
+    with open(SUBMISSIONS_FILE, "w", encoding="utf-8") as f:
+        json.dump(submissions, f, ensure_ascii=False, indent=2)
 
-        # Send Telegram notification
-        send_telegram_notification(entry)
+    # Telegram notification (fire-and-forget)
+    if TELEGRAM_BOT_TOKEN:
+        import httpx
 
-        self.send_response(200)
-        self.send_header('Access-Control-Allow-Origin', '*')
-        self.send_header('Content-Type', 'application/json')
-        self.end_headers()
-        self.wfile.write(json.dumps({"status": "ok"}).encode())
+        text = (
+            f"📩 <b>Новая заявка с сайта!</b>\n\n"
+            f"👤 <b>Имя:</b> {entry['name']}\n"
+            f"📞 <b>Контакты:</b> {entry['contact']}\n"
+            f"💬 <b>Сообщение:</b> {entry['message']}\n"
+            f"📁 <b>Проект:</b> {entry.get('project', '—')}\n"
+            f"🕐 <b>Время:</b> {entry['timestamp']}"
+        )
+        try:
+            async with httpx.AsyncClient(timeout=10) as client:
+                await client.post(
+                    f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+                    json={
+                        "chat_id": TELEGRAM_ADMIN_ID,
+                        "text": text,
+                        "parse_mode": "HTML",
+                    },
+                )
+        except Exception as e:
+            print(f"Telegram notify error: {e}")
 
-    def log_message(self, format, *args):
-        pass  # Suppress logs
+    return {"status": "ok"}
 
 
-if __name__ == '__main__':
+# ─── Healthcheck ────────────────────────────────────────────────────
+@app.get("/health")
+async def health():
+    return {"status": "ok", "time": datetime.now().isoformat()}
+
+
+# ─── Статика ────────────────────────────────────────────────────────
+@app.get("/{path:path}")
+async def serve_static(path: str):
+    # Пустой путь → index.html
+    if not path or path == "/":
+        path = "index.html"
+
+    # Безопасность: никаких восхождений в родительские директории
+    if ".." in path or path.startswith("/"):
+        raise HTTPException(status_code=404, detail="Not found")
+
+    full_path = (ROOT / path).resolve()
+    # Убеждаемся, что файл внутри ROOT
+    if not str(full_path).startswith(str(ROOT)):
+        raise HTTPException(status_code=404, detail="Not found")
+
+    if not full_path.exists() or not full_path.is_file():
+        raise HTTPException(status_code=404, detail="Not found")
+
+    if not _is_safe_path(path):
+        raise HTTPException(status_code=404, detail="Not found")
+
+    return FileResponse(full_path)
+
+
+# ─── Запуск ─────────────────────────────────────────────────────────
+if __name__ == "__main__":
+    import uvicorn
+
     port = int(os.getenv("PORT", "8080"))
-    srv = http.server.HTTPServer(('0.0.0.0', port), Handler)
-    print(f'SmartBot server on :{port} (static + API)')
-    print(f'Telegram notifications: {"ON" if TELEGRAM_BOT_TOKEN else "OFF"}')
-    srv.serve_forever()
+    workers = int(os.getenv("WORKERS", "4"))
+    print(f"SmartBot FastAPI on :{port} ({workers} workers)")
+    print(f"Static root: {ROOT}")
+    uvicorn.run(
+        "server:app",
+        host="0.0.0.0",
+        port=port,
+        workers=workers,
+        log_level="info",
+        access_log=False,
+    )

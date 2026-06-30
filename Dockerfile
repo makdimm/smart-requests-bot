@@ -2,7 +2,9 @@ FROM python:3.11-alpine
 
 WORKDIR /app
 
-# Only stdlib, nothing extra needed
+# Устанавливаем зависимости
+RUN pip install --no-cache-dir fastapi uvicorn[standard] httpx pydantic
+
 COPY . .
 
 EXPOSE 8080
