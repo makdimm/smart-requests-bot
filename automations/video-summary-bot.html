@@ -112,7 +112,7 @@
   @keyframes successIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Саммари видео встреч", "description": "Запись встречи → краткое содержание + перевод на любой язык. Экономит часы.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов", "offers": {"@type": "Offer", "price": "1800", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "Service", "name": "Саммари видео встреч", "description": "Запись встречи → краткое содержание + перевод на любой язык. Экономит часы.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какие платформы поддерживаются?", "acceptedAnswer": {"@type": "Answer", "text": "Записи Zoom, Google Meet и Teams, а также любые видеофайлы."}}, {"@type": "Question", "name": "Что входит в саммари?", "acceptedAnswer": {"@type": "Answer", "text": "Тезисы, решения, action items и хронометраж с таймкодами."}}, {"@type": "Question", "name": "Можно ли перевести?", "acceptedAnswer": {"@type": "Answer", "text": "Да, перевод на 29 языков."}}, {"@type": "Question", "name": "Куда отправляется результат?", "acceptedAnswer": {"@type": "Answer", "text": "Автоматически участникам встречи."}}]}]}</script>
 </head>
 <body>
 <div class="container">
@@ -144,6 +144,34 @@
     <div class="how-box">Загружаете запись встречи → Whisper распознаёт речь → GPT выделяет ключевые решения и задачи → получаете саммари с таймкодами. Можно перевести на любой язык. Экономия 30+ минут после каждой встречи.</div>
   </div>
   
+
+  <div class="section">
+    <h2><span>Зачем это нужно</span></h2>
+    <div class="how-box">После каждой онлайн-встречи остаются часы записи, которые никто не пересматривает. Бот распознаёт речь через Whisper, выделяет тезисы, решения и задачи, привязывает их к таймкодам и переводит на 29 языков. Экономия 30+ минут после каждой встречи — для Zoom, Google Meet и Teams.</div>
+  </div>
+
+  <div class="section">
+    <h2><span>Для кого подойдёт</span></h2>
+    <ul class="features">
+      <li>Команды на удалёнке — саммари созвонов</li>
+      <li>Руководители — контроль решений без просмотра записей</li>
+      <li>Агентства — протоколы клиентских встреч</li>
+      <li>Образование — конспекты лекций</li>
+      <li>Продажи — разбор звонков менеджеров</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span>Частые вопросы</span></h2>
+    <div class="how-box" style="display:flex;flex-direction:column;gap:14px">
+      <div><b style="color:var(--text)">Какие платформы поддерживаются?</b><br>Записи Zoom, Google Meet и Teams, а также любые видеофайлы.</div>
+      <div><b style="color:var(--text)">Что входит в саммари?</b><br>Тезисы, решения, action items и хронометраж с таймкодами.</div>
+      <div><b style="color:var(--text)">Можно ли перевести?</b><br>Да, перевод на 29 языков.</div>
+      <div><b style="color:var(--text)">Куда отправляется результат?</b><br>Автоматически участникам встречи.</div>
+      <div><b style="color:var(--text)">Сколько обрабатывается запись?</b><br>Обычно быстрее, чем длится сама запись.</div>
+    </div>
+  </div>
+
   <div class="cta-box">
     <h2>Заинтересовало?</h2>
     <p>Оставьте заявку — обсудим задачу и подберём решение</p>

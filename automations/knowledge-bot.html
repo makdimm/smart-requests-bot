@@ -112,7 +112,7 @@
   @keyframes successIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Бот по базе знаний", "description": "Загрузите документы, FAQ, инструкции — бот отвечает клиентам и сотрудникам 24/7.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов", "offers": {"@type": "Offer", "price": "2000", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "Service", "name": "Бот по базе знаний", "description": "Загрузите документы, FAQ, инструкции — бот отвечает клиентам и сотрудникам 24/7.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какие форматы загружаются?", "acceptedAnswer": {"@type": "Answer", "text": "PDF, DOCX, TXT, а также веб-страницы по ссылке."}}, {"@type": "Question", "name": "Как бот отвечает?", "acceptedAnswer": {"@type": "Answer", "text": "RAG-поиск по документам с цитированием — каждый ответ со ссылкой на источник."}}, {"@type": "Question", "name": "Обновляется ли база?", "acceptedAnswer": {"@type": "Answer", "text": "Да, бот переиндексирует документы при добавлении новых."}}, {"@type": "Question", "name": "Есть ли админ-панель?", "acceptedAnswer": {"@type": "Answer", "text": "Да, личный кабинет администратора для управления документами."}}]}]}</script>
 </head>
 <body>
 <div class="container">
@@ -144,6 +144,34 @@
     <div class="how-box">Загружаете базу знаний (инструкции, регламенты, FAQ) → бот индексирует документы → отвечает клиентам и сотрудникам со ссылками на источники. Онбординг новичков, техподдержка, внутренний поиск.</div>
   </div>
   
+
+  <div class="section">
+    <h2><span>Зачем это нужно</span></h2>
+    <div class="how-box">Сотрудники и клиенты задают одни и те же вопросы, а ответы теряются в документах. Бот по базе знаний загружает PDF, DOCX, TXT и веб-страницы, индексирует их и отвечает со ссылками на источники. Онбординг новичков, техподдержка и внутренний поиск — без участия человека, 24/7.</div>
+  </div>
+
+  <div class="section">
+    <h2><span>Для кого подойдёт</span></h2>
+    <ul class="features">
+      <li>Компании с регламентами и инструкциями — внутренний поиск</li>
+      <li>Техподдержка — ответы клиентам по документации</li>
+      <li>HR — онбординг новичков без ментора</li>
+      <li>Юристы и бухгалтеры — поиск по договорам</li>
+      <li>Образование — база знаний для студентов</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span>Частые вопросы</span></h2>
+    <div class="how-box" style="display:flex;flex-direction:column;gap:14px">
+      <div><b style="color:var(--text)">Какие форматы загружаются?</b><br>PDF, DOCX, TXT, а также веб-страницы по ссылке.</div>
+      <div><b style="color:var(--text)">Как бот отвечает?</b><br>RAG-поиск по документам с цитированием — каждый ответ со ссылкой на источник.</div>
+      <div><b style="color:var(--text)">Обновляется ли база?</b><br>Да, бот переиндексирует документы при добавлении новых.</div>
+      <div><b style="color:var(--text)">Есть ли админ-панель?</b><br>Да, личный кабинет администратора для управления документами.</div>
+      <div><b style="color:var(--text)">Можно ли экспортировать историю?</b><br>Да, история запросов выгружается.</div>
+    </div>
+  </div>
+
   <div class="cta-box">
     <h2>Заинтересовало?</h2>
     <p>Оставьте заявку — обсудим задачу и подберём решение</p>

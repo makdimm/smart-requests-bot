@@ -112,7 +112,7 @@
   @keyframes successIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Real Estate Bot — недвижимость", "description": "Каталог объектов с фильтрами, заявки на просмотр, ипотечный калькулятор.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов", "offers": {"@type": "Offer", "price": "2000", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "Service", "name": "Real Estate Bot — недвижимость", "description": "Каталог объектов с фильтрами, заявки на просмотр, ипотечный калькулятор.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как устроен каталог?", "acceptedAnswer": {"@type": "Answer", "text": "Объекты с фильтрами: район, цена, площадь, тип."}}, {"@type": "Question", "name": "Как оставить заявку?", "acceptedAnswer": {"@type": "Answer", "text": "Выбор объекта → заявка на просмотр → лид в CRM."}}, {"@type": "Question", "name": "Работает ли ипотечный калькулятор?", "acceptedAnswer": {"@type": "Answer", "text": "Да, расчёт прямо в боте."}}, {"@type": "Question", "name": "Что с новыми ЖК?", "acceptedAnswer": {"@type": "Answer", "text": "Уведомления подписчикам о новых проектах."}}]}]}</script>
 </head>
 <body>
 <div class="container">
@@ -144,6 +144,34 @@
     <div class="how-box">Клиент фильтрует объекты → выбирает → заявка на просмотр → лид в CRM застройщика. Ипотечный калькулятор сразу. Весь путь клиента в одном боте.</div>
   </div>
   
+
+  <div class="section">
+    <h2><span>Зачем это нужно</span></h2>
+    <div class="how-box">Застройщики теряют лиды, потому что клиенты не доходят до отдела продаж. Real Estate Bot показывает каталог объектов с фильтрами, принимает заявки на просмотр и считает ипотеку прямо в боте. Каждая заявка — лид в CRM. Уведомления о новых ЖК возвращают клиентов.</div>
+  </div>
+
+  <div class="section">
+    <h2><span>Для кого подойдёт</span></h2>
+    <ul class="features">
+      <li>Застройщики — лиды с каталога</li>
+      <li>Агентства недвижимости — объекты и просмотры</li>
+      <li>Риелторы — персональные подборки</li>
+      <li>Банки — ипотечный калькулятор</li>
+      <li>Инвесторы — уведомления о новостройках</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span>Частые вопросы</span></h2>
+    <div class="how-box" style="display:flex;flex-direction:column;gap:14px">
+      <div><b style="color:var(--text)">Как устроен каталог?</b><br>Объекты с фильтрами: район, цена, площадь, тип.</div>
+      <div><b style="color:var(--text)">Как оставить заявку?</b><br>Выбор объекта → заявка на просмотр → лид в CRM.</div>
+      <div><b style="color:var(--text)">Работает ли ипотечный калькулятор?</b><br>Да, расчёт прямо в боте.</div>
+      <div><b style="color:var(--text)">Что с новыми ЖК?</b><br>Уведомления подписчикам о новых проектах.</div>
+      <div><b style="color:var(--text)">Куда попадают лиды?</b><br>В CRM застройщика или агентства.</div>
+    </div>
+  </div>
+
   <div class="cta-box">
     <h2>Заинтересовало?</h2>
     <p>Оставьте заявку — обсудим задачу и подберём решение</p>

@@ -112,7 +112,7 @@
   @keyframes successIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Game Finder Bot", "description": "Подбор тиммейтов по скиллу, роли и рейтингу. Алгоритм как в Tinder для геймеров.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов", "offers": {"@type": "Offer", "price": "1800", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "Service", "name": "Game Finder Bot", "description": "Подбор тиммейтов по скиллу, роли и рейтингу. Алгоритм как в Tinder для геймеров.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как бот подбирает игроков?", "acceptedAnswer": {"@type": "Answer", "text": "По ELO/MMR, роли, региону и языку — только подходящие пары."}}, {"@type": "Question", "name": "Что такое рейтинг надёжности?", "acceptedAnswer": {"@type": "Answer", "text": "Оценка игрока: победы, K/D, отказы и жалобы."}}, {"@type": "Question", "name": "Как происходит мэтч?", "acceptedAnswer": {"@type": "Answer", "text": "Свайп-интерфейс: оба лайкнули — мэтч и чат."}}, {"@type": "Question", "name": "Есть ли голосовая связь?", "acceptedAnswer": {"@type": "Answer", "text": "Да, встроенный чат и голосовые каналы."}}]}]}</script>
 </head>
 <body>
 <div class="container">
@@ -144,6 +144,34 @@
     <div class="how-box">Игрок заполняет профиль (игра, роль, ранг) → бот подбирает тиммейтов по скиллу и стилю игры → свайп вправо = лайк → мэтч → играете. Алгоритм учитывает победы, K/D и токсичность. Как Tinder, но для геймеров.</div>
   </div>
   
+
+  <div class="section">
+    <h2><span>Зачем это нужно</span></h2>
+    <div class="how-box">Найти тиммейта по своему уровню сложно: в общих чатах половина — новички, половина — токсичные. Game Finder подбирает игроков по скиллу (ELO/MMR), роли, региону и языку, как в Tinder: свайп вправо — лайк, мэтч — играете. Учитывает победы, K/D и рейтинг надёжности.</div>
+  </div>
+
+  <div class="section">
+    <h2><span>Для кого подойдёт</span></h2>
+    <ul class="features">
+      <li>Игроки в CS2, Dota 2, Valorant, LoL — поиск тиммейтов</li>
+      <li>Кланы — пополнение состава по скиллу</li>
+      <li>Стримеры — подбор соперников для ивентов</li>
+      <li>Турнирные площадки — матчмейкинг участников</li>
+      <li>Игровые комьюнити — борьба с токсичностью</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span>Частые вопросы</span></h2>
+    <div class="how-box" style="display:flex;flex-direction:column;gap:14px">
+      <div><b style="color:var(--text)">Как бот подбирает игроков?</b><br>По ELO/MMR, роли, региону и языку — только подходящие пары.</div>
+      <div><b style="color:var(--text)">Что такое рейтинг надёжности?</b><br>Оценка игрока: победы, K/D, отказы и жалобы.</div>
+      <div><b style="color:var(--text)">Как происходит мэтч?</b><br>Свайп-интерфейс: оба лайкнули — мэтч и чат.</div>
+      <div><b style="color:var(--text)">Есть ли голосовая связь?</b><br>Да, встроенный чат и голосовые каналы.</div>
+      <div><b style="color:var(--text)">Для каких игр подходит?</b><br>CS2, Dota 2, Valorant, LoL и другие.</div>
+    </div>
+  </div>
+
   <div class="cta-box">
     <h2>Заинтересовало?</h2>
     <p>Оставьте заявку — обсудим задачу и подберём решение</p>

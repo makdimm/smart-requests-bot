@@ -112,7 +112,7 @@
   @keyframes successIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Smart Booking — онлайн-запись", "description": "Запись клиентов, напоминания, база с историей. Для салонов, клиник, фитнеса.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов", "offers": {"@type": "Offer", "price": "1200", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "Service", "name": "Smart Booking — онлайн-запись", "description": "Запись клиентов, напоминания, база с историей. Для салонов, клиник, фитнеса.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как клиент записывается?", "acceptedAnswer": {"@type": "Answer", "text": "Выбирает услугу и свободный слот — бот бронирует и подтверждает."}}, {"@type": "Question", "name": "Работают ли напоминания?", "acceptedAnswer": {"@type": "Answer", "text": "Да, автоматически за 24 часа и за 1 час до визита."}}, {"@type": "Question", "name": "Можно ли платить онлайн?", "acceptedAnswer": {"@type": "Answer", "text": "Да, онлайн-оплата при записи."}}, {"@type": "Question", "name": "Что с отменами?", "acceptedAnswer": {"@type": "Answer", "text": "Клиент может отменить или перенести запись сам."}}]}]}</script>
 </head>
 <body>
 <div class="container">
@@ -144,6 +144,34 @@
     <div class="how-box">Клиент выбирает услугу и время → бот бронирует, шлёт напоминания, принимает оплату. Администратор видит загрузку в реальном времени. Меньше неявок, больше записей.</div>
   </div>
   
+
+  <div class="section">
+    <h2><span>Зачем это нужно</span></h2>
+    <div class="how-box">Запись по телефону — это потерянные звонки и неявки. Smart Booking даёт клиенту выбрать услугу и время самому: бот бронирует слот, шлёт напоминания за 24 часа и за 1 час, принимает оплату и хранит историю. Администратор видит загрузку в реальном времени. Меньше неявок, больше записей.</div>
+  </div>
+
+  <div class="section">
+    <h2><span>Для кого подойдёт</span></h2>
+    <ul class="features">
+      <li>Салоны красоты — запись клиентов</li>
+      <li>Клиники — приём пациентов</li>
+      <li>Фитнес-клубы — тренировки и абонементы</li>
+      <li>Сервисные центры — запись на ремонт</li>
+      <li>Курсы и репетиторы — расписание занятий</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span>Частые вопросы</span></h2>
+    <div class="how-box" style="display:flex;flex-direction:column;gap:14px">
+      <div><b style="color:var(--text)">Как клиент записывается?</b><br>Выбирает услугу и свободный слот — бот бронирует и подтверждает.</div>
+      <div><b style="color:var(--text)">Работают ли напоминания?</b><br>Да, автоматически за 24 часа и за 1 час до визита.</div>
+      <div><b style="color:var(--text)">Можно ли платить онлайн?</b><br>Да, онлайн-оплата при записи.</div>
+      <div><b style="color:var(--text)">Что с отменами?</b><br>Клиент может отменить или перенести запись сам.</div>
+      <div><b style="color:var(--text)">Видит ли администратор загрузку?</b><br>Да, расписание в реальном времени.</div>
+    </div>
+  </div>
+
   <div class="cta-box">
     <h2>Заинтересовало?</h2>
     <p>Оставьте заявку — обсудим задачу и подберём решение</p>

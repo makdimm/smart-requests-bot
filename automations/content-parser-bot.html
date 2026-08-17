@@ -112,7 +112,7 @@
   @keyframes successIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Content Parser Bot", "description": "Мониторинг любого количества каналов, AI-фильтрация и редактирование постов, авто-публикация в свои каналы.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов", "offers": {"@type": "Offer", "price": "2000", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "Service", "name": "Content Parser Bot", "description": "Мониторинг любого количества каналов, AI-фильтрация и редактирование постов, авто-публикация в свои каналы.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько каналов можно подключить?", "acceptedAnswer": {"@type": "Answer", "text": "Любое количество — бот масштабируется."}}, {"@type": "Question", "name": "Как фильтруется контент?", "acceptedAnswer": {"@type": "Answer", "text": "По ключевым словам, темам и чёрным спискам — AI оставляет только релевантное."}}, {"@type": "Question", "name": "Что с авторским контентом?", "acceptedAnswer": {"@type": "Answer", "text": "AI рерайтит и форматирует посты перед публикацией."}}, {"@type": "Question", "name": "Можно ли ставить расписание?", "acceptedAnswer": {"@type": "Answer", "text": "Да, публикация по расписанию."}}]}]}</script>
 </head>
 <body>
 <div class="container">
@@ -145,6 +145,34 @@
     <div class="how-box">Подключаете любые каналы-источники → бот собирает посты → AI фильтрует по вашим темам и ключевым словам → редактирует (рерайтит, форматирует, добавляет эмодзи) → публикует в ваши каналы. Хоть 10 источников, хоть 100 — без разницы. Экономит часы ручной работы каждый день.</div>
   </div>
   
+
+  <div class="section">
+    <h2><span>Зачем это нужно</span></h2>
+    <div class="how-box">Мониторинг каналов вручную — это часы скролла каждый день. Content Parser Bot следит за любым количеством каналов, AI фильтрует посты по вашим темам, редактирует их (рерайт, форматирование, эмодзи) и публикует в ваши каналы. Хоть 10 источников, хоть 100 — контент собирается сам.</div>
+  </div>
+
+  <div class="section">
+    <h2><span>Для кого подойдёт</span></h2>
+    <ul class="features">
+      <li>Админы Telegram-каналов — автопостинг без рутины</li>
+      <li>Медиа и агрегаторы — сбор новостей по темам</li>
+      <li>Маркетологи — мониторинг конкурентов</li>
+      <li>SMM-агентства — контент для клиентов</li>
+      <li>Инфобизнес — подборки постов для аудитории</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span>Частые вопросы</span></h2>
+    <div class="how-box" style="display:flex;flex-direction:column;gap:14px">
+      <div><b style="color:var(--text)">Сколько каналов можно подключить?</b><br>Любое количество — бот масштабируется.</div>
+      <div><b style="color:var(--text)">Как фильтруется контент?</b><br>По ключевым словам, темам и чёрным спискам — AI оставляет только релевантное.</div>
+      <div><b style="color:var(--text)">Что с авторским контентом?</b><br>AI рерайтит и форматирует посты перед публикацией.</div>
+      <div><b style="color:var(--text)">Можно ли ставить расписание?</b><br>Да, публикация по расписанию.</div>
+      <div><b style="color:var(--text)">Есть ли статистика?</b><br>Да, охваты и переходы по публикациям.</div>
+    </div>
+  </div>
+
   <div class="cta-box">
     <h2>Заинтересовало?</h2>
     <p>Оставьте заявку — обсудим задачу и подберём решение</p>
