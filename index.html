@@ -787,21 +787,47 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "SmartBot",
-  "description": "Разработка Telegram-ботов и AI-автоматизаций под ключ",
-  "url": "https://smartbot.by",
-  "foundingDate": "2016",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": "47"
-  },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "sales",
-    "availableLanguage": ["Russian"]
-  }
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://smartbot.by/#business",
+      "name": "SmartBot",
+      "description": "Разработка Telegram-ботов и AI-автоматизаций под ключ",
+      "url": "https://smartbot.by",
+      "logo": "https://smartbot.by/smartbot-logo.png",
+      "image": "https://smartbot.by/smartbot-logo.png",
+      "foundingDate": "2016",
+      "areaServed": ["BY", "RU", "KZ"],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "47"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "availableLanguage": ["Russian"]
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://smartbot.by/#service",
+      "serviceType": "Разработка Telegram-ботов и AI-автоматизаций",
+      "provider": {
+        "@id": "https://smartbot.by/#business"
+      },
+      "areaServed": ["BY", "RU", "KZ"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://smartbot.by/#website",
+      "url": "https://smartbot.by",
+      "name": "SmartBot",
+      "publisher": {
+        "@id": "https://smartbot.by/#business"
+      }
+    }
+  ]
 }
 </script>
 <!-- Yandex.Metrika counter -->
