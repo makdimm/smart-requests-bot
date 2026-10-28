@@ -124,8 +124,7 @@ async def health():
 
 
 # ─── Статика ────────────────────────────────────────────────────────
-@app.get("/{path:path}")
-async def serve_static(path: str):
+def _resolve_static(path: str) -> Path:
     # Пустой путь → index.html
     if not path or path == "/":
         path = "index.html"
@@ -145,7 +144,18 @@ async def serve_static(path: str):
     if not _is_safe_path(path):
         raise HTTPException(status_code=404, detail="Not found")
 
-    return FileResponse(full_path)
+    return full_path
+
+
+@app.get("/{path:path}")
+async def serve_static(path: str):
+    return FileResponse(_resolve_static(path))
+
+
+# HEAD для краулеров (Яндекс/Google проверяют свежесть страницы HEAD-запросом)
+@app.head("/{path:path}")
+async def serve_static_head(path: str):
+    return FileResponse(_resolve_static(path))
 
 
 # ─── Запуск ─────────────────────────────────────────────────────────

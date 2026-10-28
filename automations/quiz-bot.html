@@ -4,27 +4,35 @@
     <meta name="google-site-verification" content="wVGpdlnZvwGQvLWqeO-EuZeF1KgWmMsPQ5UyzTpyOos" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Квиз-бот для Telegram: викторины, опросы, тесты с рейтингом | SmartBot</title>
-<meta name="description" content="Викторины, опросы, квизы с геймификацией для команд. Вовлечённость +300%. Разработка Telegram-бота под ключ. Оставьте заявку — обсудим задачу.">
+<title>Агент викторин — заказать разработку | SmartBot</title>
+<meta name="description" content="Викторины, опросы, квизы с геймификацией для команд. Вовлечённость +300%. Разработка Telegram-агента под ключ. Оставьте заявку — обсудим задачу.">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Quiz Bot — викторины — SmartBot">
+<meta property="og:title" content="Агент викторин — SmartBot">
 <meta property="og:description" content="Викторины, опросы, квизы с геймификацией для команд. Вовлечённость +300%.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="SmartBot">
 <meta property="og:locale" content="ru_RU">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Quiz Bot — викторины — SmartBot">
+<meta property="og:url" content="https://smartbot.by/automations/quiz-bot.html">
+<meta property="og:image" content="https://smartbot.by/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Агент викторин — SmartBot">
 <meta name="twitter:description" content="Викторины, опросы, квизы с геймификацией для команд. Вовлечённость +300%.">
+<meta name="twitter:image" content="https://smartbot.by/og-cover.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="canonical" href="https://smartbot.by/automations/quiz-bot.html">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --bg:#07070e;--bg-card:#0e0e1a;--bg-card2:#121223;
-    --border:#1e1e38;--border-light:#2a2a48;
-    --text:#e2e4f0;--text-dim:#7b7d9a;
-    --accent:#4f6ef6;--accent2:#8b5cf6;--accent3:#06b6d4;
-    --green:#10b981;--green2:#34d399;
+    --bg:#0b0b0a;--bg-card:#121110;--bg-card2:#181817;
+    --border:#242422;--border-light:#37342f;
+    --text:#f6f5f2;--text-dim:#a8a39b;
+    --accent:#f5b942;--accent2:#e0992b;--accent3:#ffcf70;
+    --green:#f5b942;--green2:#ffcf70;
     --radius:16px;--radius-sm:10px;--radius-lg:24px;
   }
   body{
@@ -40,21 +48,21 @@
   
   /* Hero */
   .detail-hero{padding:60px 0 40px;text-align:center;border-bottom:1px solid var(--border);margin-bottom:48px}
-  .detail-emoji{font-size:4rem;margin-bottom:16px}
+  .detail-emoji{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#ffe0a3;background:rgba(245,185,66,.14);border:1px solid rgba(245,185,66,.22);margin-bottom:20px}
   .detail-hero h1{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:12px;letter-spacing:-.015em}
   .detail-hero .subtitle{color:var(--text-dim);font-size:1.1rem;max-width:600px;margin:0 auto 24px;line-height:1.65}
   .detail-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .detail-tag{
     padding:6px 14px;border-radius:100px;font-size:.8rem;font-weight:600;
-    background:rgba(79,110,246,.1);color:#7b9cf6;border:1px solid rgba(79,110,246,.15);
+    background:rgba(245,185,66,.1);color:#ffcf70;border:1px solid rgba(245,185,66,.15);
   }
-  .detail-tag.price{background:rgba(16,185,129,.1);color:var(--green2);border-color:rgba(16,185,129,.2)}
-  .detail-tag.real{background:rgba(16,185,129,.12);color:var(--green2);border-color:rgba(16,185,129,.2)}
+  .detail-tag.price{background:rgba(245,185,66,.1);color:var(--green2);border-color:rgba(245,185,66,.2)}
+  .detail-tag.real{background:rgba(245,185,66,.12);color:var(--green2);border-color:rgba(245,185,66,.2)}
   
   /* Sections */
   .section{margin-bottom:48px}
   .section h2{font-size:1.5rem;margin-bottom:16px;letter-spacing:-.01em}
-  .section h2 span{background:linear-gradient(135deg,#60a5fa,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .section h2 span{background:linear-gradient(135deg,#ffcf70 0%,#e0992b 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
   
   /* Features */
   .features{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -73,15 +81,15 @@
   }
   .how-box::before{
     content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;
-    background:radial-gradient(circle,rgba(79,110,246,.08),transparent 70%);
+    background:radial-gradient(circle,rgba(245,185,66,.08),transparent 70%);
     pointer-events:none;
   }
   
   /* CTA */
   .cta-box{
     text-align:center;padding:48px 24px;margin:48px 0 64px;
-    background:linear-gradient(135deg,rgba(79,110,246,.06),rgba(139,92,246,.06));
-    border:1px solid rgba(79,110,246,.18);border-radius:var(--radius-lg);
+    background:linear-gradient(135deg,rgba(245,185,66,.06),rgba(224,153,43,.06));
+    border:1px solid rgba(245,185,66,.18);border-radius:var(--radius-lg);
   }
   .cta-box h2{font-size:1.5rem;margin-bottom:8px}
   .cta-box p{color:var(--text-dim);margin-bottom:24px}
@@ -89,11 +97,11 @@
     display:inline-flex;align-items:center;gap:8px;padding:14px 32px;
     border-radius:var(--radius-sm);font-weight:600;font-size:.95rem;
     text-decoration:none;cursor:pointer;border:none;font-family:inherit;
-    background:linear-gradient(135deg,var(--accent),#6366f1);
-    color:#fff;box-shadow:0 0 30px rgba(79,110,246,.25);
+    background:linear-gradient(135deg,var(--accent),#f5b942);
+    color:#fff;box-shadow:0 0 30px rgba(245,185,66,.25);
     transition:all .3s;
   }
-  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(79,110,246,.4)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(245,185,66,.4)}
   
   /* Form */
   .detail-form{display:flex;flex-direction:column;gap:12px;max-width:400px;margin:0 auto}
@@ -112,7 +120,7 @@
   @keyframes successIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Квиз-бот для Telegram: викторины, опросы, тесты с рейтингом | SmartBot", "description": "Разработка квиз-бота: конструктор викторин и опросов, таймер, рейтинг в реальном времени, командный зачёт, ачивки. Для тимбилдинга и обучения. ", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-ботов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как участники подключаются?", "acceptedAnswer": {"@type": "Answer", "text": "По ссылке или кнопке в боте — без регистрации. Участник вводит имя и попадает в игру."}}, {"@type": "Question", "name": "Можно ли играть командами?", "acceptedAnswer": {"@type": "Answer", "text": "Да, есть командный зачёт: капитан создаёт команду, участники присоединяются, очки суммируются."}}, {"@type": "Question", "name": "Что с результатами?", "acceptedAnswer": {"@type": "Answer", "text": "Рейтинг обновляется в реальном времени после каждого раунда. Результаты экспортируются в Excel."}}, {"@type": "Question", "name": "Какие форматы поддерживаются?", "acceptedAnswer": {"@type": "Answer", "text": "Квиз с вариантами ответов, опрос, тест с оценкой, турнирная сетка вопросов."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Квиз-агент для Telegram: викторины, опросы, тесты с рейтингом | SmartBot", "description": "Разработка квиз-агента: конструктор викторин и опросов, таймер, рейтинг в реальном времени, командный зачёт, ачивки. Для тимбилдинга и обучения. ", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-агентов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как участники подключаются?", "acceptedAnswer": {"@type": "Answer", "text": "По ссылке или кнопке в агенте — без регистрации. Участник вводит имя и попадает в игру."}}, {"@type": "Question", "name": "Можно ли играть командами?", "acceptedAnswer": {"@type": "Answer", "text": "Да, есть командный зачёт: капитан создаёт команду, участники присоединяются, очки суммируются."}}, {"@type": "Question", "name": "Что с результатами?", "acceptedAnswer": {"@type": "Answer", "text": "Рейтинг обновляется в реальном времени после каждого раунда. Результаты экспортируются в Excel."}}, {"@type": "Question", "name": "Какие форматы поддерживаются?", "acceptedAnswer": {"@type": "Answer", "text": "Квиз с вариантами ответов, опрос, тест с оценкой, турнирная сетка вопросов."}}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
  (function(m,e,t,r,i,k,a){
@@ -140,11 +148,11 @@
 <div class="container">
   <a href="/" class="back">← Назад к проектам</a>
   <div class="detail-hero">
-    <div class="detail-emoji">🎯</div>
-    <h1>Quiz Bot — викторины</h1>
+    <div class="detail-emoji"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h2v2H4zM9 8h11M4 12h2v2H4zM9 13h11M4 17h2v2H4zM9 18h11"/></svg></div>
+    <h1>Агент викторин</h1>
     <p class="subtitle">Викторины, опросы, квизы с геймификацией для команд. Вовлечённость +300%.</p>
     <div class="detail-tags">
-      <span class="detail-tag solution">EdTech</span>
+      <span class="detail-tag solution">Образование</span>
       <span class="detail-tag">Python • Aiogram • PostgreSQL • Redis</span>
     </div>
   </div>
@@ -169,7 +177,7 @@
 
   <div class="section">
     <h2><span>Зачем это нужно</span></h2>
-    <div class="how-box">Квизы — самый вовлекающий формат контента: люди проходят их до конца и делятся результатами. Quiz Bot — это конструктор викторин и опросов в Telegram: вы создаёте вопросы в админке, участники подключаются по ссылке, отвечают с таймером, а рейтинг обновляется после каждого раунда. Есть командный и личный зачёт, ачивки и бейджи, экспорт результатов в Excel.</div>
+    <div class="how-box">Квизы — самый вовлекающий формат контента: люди проходят их до конца и делятся результатами. Агент викторин — это конструктор викторин и опросов в Telegram: вы создаёте вопросы в админке, участники подключаются по ссылке, отвечают с таймером, а рейтинг обновляется после каждого раунда. Есть командный и личный зачёт, ачивки и бейджи, экспорт результатов в Excel.</div>
   </div>
 
   <div class="section">
@@ -185,7 +193,7 @@
   <div class="section">
     <h2><span>Частые вопросы</span></h2>
     <div class="how-box" style="display:flex;flex-direction:column;gap:14px">
-<div><b style="color:var(--text)">Как участники подключаются?</b><br>По ссылке или кнопке в боте — без регистрации. Участник вводит имя и попадает в игру.</div>
+<div><b style="color:var(--text)">Как участники подключаются?</b><br>По ссылке или кнопке в агенте — без регистрации. Участник вводит имя и попадает в игру.</div>
 <div><b style="color:var(--text)">Можно ли играть командами?</b><br>Да, есть командный зачёт: капитан создаёт команду, участники присоединяются, очки суммируются.</div>
 <div><b style="color:var(--text)">Что с результатами?</b><br>Рейтинг обновляется в реальном времени после каждого раунда. Результаты экспортируются в Excel.</div>
 <div><b style="color:var(--text)">Какие форматы поддерживаются?</b><br>Квиз с вариантами ответов, опрос, тест с оценкой, турнирная сетка вопросов.</div>
@@ -199,11 +207,11 @@
     <form class="detail-form" id="detailForm" onsubmit="submitDetailForm(event)">
       <input type="text" name="name" placeholder="Ваше имя" required>
       <input type="text" name="contact" placeholder="Telegram или телефон" required>
-      <textarea name="message" placeholder="Что нужно сделать?" rows="3" required></textarea>
-      <button type="submit" class="btn">🚀 Отправить заявку</button>
+      <textarea name="message" placeholder="Что нужно сделать? (необязательно)" rows="3"></textarea>
+      <button type="submit" class="btn"> Отправить заявку</button>
     </form>
     <div class="detail-success" id="detailSuccess">
-      <h3>✅ Заявка отправлена!</h3>
+      <h3> Заявка отправлена!</h3>
       <p>Свяжемся с вами в течение часа.</p>
     </div>
   </div>
@@ -228,8 +236,127 @@ async function submitDetailForm(e){
     if(r.ok){f.style.display='none';document.getElementById('detailSuccess').style.display='block'}
     else{alert('Ошибка отправки. Попробуйте ещё раз.')}
   }catch(e){alert('Ошибка сети. Попробуйте позже.')}
-  btn.textContent='🚀 Отправить заявку';btn.disabled=false;
+  btn.textContent=' Отправить заявку';btn.disabled=false;
 }
+</script>
+<style>
+.detail-form .field-wrap{position:relative;display:block;width:100%}
+.detail-form .field-error{color:#ef4444;font-size:.8rem;margin:6px 0 0;display:none;text-align:left}
+.detail-form .field-error.show{display:block}
+.detail-form input.error,.detail-form textarea.error{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.12)}
+.detail-form input.valid,.detail-form textarea.valid{border-color:var(--accent)}
+.detail-form .field-clear{position:absolute;right:10px;top:23px;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:50%;border:1px solid var(--border);
+  background:rgba(255,255,255,.06);color:var(--text-dim);cursor:pointer;
+  display:none;align-items:center;justify-content:center;padding:0}
+.detail-form .field-clear:hover{background:rgba(245,185,66,.16);color:var(--accent);border-color:var(--accent)}
+.detail-form .field-clear.show{display:flex}
+.detail-form input[name="contact"]{padding-right:48px}
+</style>
+<script>
+/* Общие правила валидации формы (как на главной) + маска телефона РБ/РФ + крестик «любой формат» */
+(function(){
+  var f=document.getElementById('detailForm'); if(!f) return;
+  var name=f.querySelector('[name="name"]'), el=f.querySelector('[name="contact"]'), msg=f.querySelector('[name="message"]');
+  if(!name||!el||!msg) return;
+  var PH='Telegram или телефон', free=false, G={'375':[2,3,2,2],'7':[3,3,2,2]};
+  window.__contactMaskOff=false;
+
+  function wrap(inp,txt){
+    var w=document.createElement('span'); w.className='field-wrap';
+    inp.parentNode.insertBefore(w,inp); w.appendChild(inp);
+    var e=document.createElement('span'); e.className='field-error'; e.textContent=txt;
+    w.appendChild(e); return e;
+  }
+  var eName=wrap(name,'Минимум 2 символа');
+  var eContact=wrap(el,'Введите корректный номер телефона или @username');
+  var eMsg=wrap(msg,'Минимум 10 символов');
+
+  function isUser(v){ return v.indexOf('@')>-1 || /[A-Za-zА-Яа-я]/.test(v); }
+  function fmt(v){
+    if(!v) return '';
+    if(isUser(v)) return v;
+    var t=v.trim();
+    if(t==='+') return '+';
+    var d=v.replace(/\D/g,'');
+    if(!d) return '';
+    if(d==='8') return '8';
+    var plus=t.charAt(0)==='+', cc, rest;
+    if(d.indexOf('375')===0){cc='375';rest=d.slice(3);}
+    else if(d.charAt(0)==='7'){cc='7';rest=d.slice(1);}
+    else if(!plus){
+      if(d.indexOf('80')===0){cc='375';rest=d.slice(2);}
+      else if(d.charAt(0)==='8'){cc='7';rest=d.slice(1);}
+      else if(d.charAt(0)==='9'){cc='7';rest=d;}
+      else {cc='375';rest=d;}
+    } else { return v; }
+    var g=G[cc],parts=[],i=0;
+    for(var k=0;k<g.length&&i<rest.length;k++){parts.push(rest.substr(i,g[k]));i+=g[k];}
+    var s='+'+cc;
+    if(parts[0]!==undefined){s+=' ('+parts[0];if(parts[0].length===g[0])s+=')';}
+    if(parts[1]!==undefined)s+=' '+parts[1];
+    if(parts[2]!==undefined)s+='-'+parts[2];
+    if(parts[3]!==undefined)s+='-'+parts[3];
+    return s;
+  }
+  function apply(){
+    if(free||isUser(el.value)) return;
+    var old=el.value, pos=el.selectionStart||old.length, atEnd=pos>=old.length;
+    var out=fmt(old);
+    if(out===el.value) return;
+    el.value=out;
+    if(atEnd){ try{ el.setSelectionRange(out.length,out.length); }catch(e){} return; }
+    var before=old.slice(0,pos).replace(/\D/g,'').length, idx=0, c=0;
+    while(idx<out.length&&c<before){ if(/\d/.test(out.charAt(idx))) c++; idx++; }
+    try{ el.setSelectionRange(idx,idx); }catch(e){}
+  }
+
+  var clr=document.createElement('button');
+  clr.type='button'; clr.className='field-clear';
+  clr.setAttribute('aria-label','Убрать маску и ввести номер в любом формате');
+  clr.title='Убрать маску — ввести номер как удобно';
+  clr.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  el.parentNode.appendChild(clr);
+  function syncClear(){ clr.classList.toggle('show', el.value.length>0); }
+  clr.addEventListener('click',function(){ free=true; window.__contactMaskOff=true;
+    el.value=''; el.placeholder='Номер в любом формате'; el.focus(); syncClear(); });
+  el.addEventListener('input',function(){ apply(); syncClear(); });
+  el.addEventListener('change',syncClear);
+  el.addEventListener('blur',function(){
+    if(free){ if(!el.value.trim()){ free=false; window.__contactMaskOff=false; el.placeholder=PH; } return; }
+    if(isUser(el.value)) return;
+    if(/^\+?(375|7)?$/.test(el.value.trim())) el.value='';
+    else el.value=fmt(el.value);
+    syncClear();
+  });
+  el.setAttribute('autocomplete','tel');
+  syncClear();
+
+  function mark(inp,err,ok,bad){ inp.classList.remove('error','valid');
+    err.classList.remove('show');
+    if(ok) inp.classList.add('valid'); else if(bad){ inp.classList.add('error'); err.classList.add('show'); } }
+  function validate(){
+    var ok=true;
+    var nv=name.value.trim();
+    if(nv.length<2){ mark(name,eName,false,true); ok=false; } else mark(name,eName,true,false);
+    var cv=el.value.trim(), cdig=cv.replace(/\D/g,'');
+    var okC = window.__contactMaskOff
+      ? (cdig.length>=7 || (cv.indexOf('@')===0&&cv.length>=4))
+      : ((cv.indexOf('@')===0&&cv.length>=4) ||
+         (cv.indexOf('+')===0&&((cdig.indexOf('375')===0&&cdig.length===12)||(cdig.indexOf('7')===0&&cdig.length===11))));
+    if(!okC){ mark(el,eContact,false,true); ok=false; } else mark(el,eContact,true,false);
+    var mv=msg.value.trim();
+    if(mv && mv.length<10){ mark(msg,eMsg,false,true); ok=false; }
+    else mark(msg,eMsg,!!mv,false);
+    return ok;
+  }
+  var orig=window.submitDetailForm;
+  window.submitDetailForm=function(e){
+    if(!validate()){ if(e&&e.preventDefault) e.preventDefault(); return false; }
+    return orig.apply(this,arguments);
+  };
+  f.setAttribute('novalidate','');
+})();
 </script>
 </body>
 </html>

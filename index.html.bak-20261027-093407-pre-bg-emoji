@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="google-site-verification" content="wVGpdlnZvwGQvLWqeO-EuZeF1KgWmMsPQ5UyzTpyOos" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBot — AI-боты под ключ | Telegram автоматизация</title>
+<meta name="description" content="SmartBot — разработка Telegram-ботов под ключ. AI-автоматизации: чат-боты, генерация контента, голосовые ассистенты, модерация, онлайн-запись и обучение.">
+<meta name="keywords" content="Telegram боты, AI автоматизация, чат-боты, разработка ботов, нейросети, искусственный интеллект, машинное обучение">
+<meta property="og:title" content="SmartBot — AI-боты под ключ | Telegram автоматизация">
+<meta property="og:description" content="AI-автоматизации для бизнеса: чат-боты, рилсы, секретари, дизайн. 74+ нейросети в одном боте. Разработка под ключ за 7 дней.">
+<meta property="og:image" content="https://smartbot.by/smartbot-logo.png">
+<meta property="og:url" content="https://smartbot.by/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartBot">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SmartBot — разработка AI-ботов под ключ | Telegram автоматизация">
+<meta name="twitter:description" content="AI-автоматизации для бизнеса: чат-боты, рилсы, секретари, дизайн. 74+ нейросети в одном боте. Разработка под ключ за 7 дней.">
+<meta name="twitter:image" content="https://smartbot.by/smartbot-logo.png">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="canonical" href="https://smartbot.by/">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --bg:#0b0b0d;
+    --bg-card:#101014;
+    --bg-card2:#16161c;
+    --border:#23232b;
+    --border-light:#34343e;
+    --text:#f4f5f7;
+    --text-dim:#9aa0ac;
+    --accent:#7c8cff;
+    --accent2:#a97cff;
+    --accent3:#8ea2ff;
+    --green:#7c8cff;
+    --green2:#9aa6ff;
+    --radius:16px;
+    --radius-sm:10px;
+    --radius-lg:24px;
+    --radius-xl:32px;
+  }
+
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+
+  /* === ANIMATED BACKGROUND === */
+  .bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+  /* Grid */
+  .bg-grid{
+    background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
+    background-size:80px 80px;
+    mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black 25%,transparent 70%);
+  }
+
+  /* Floating orbs */
+  .orb{
+    position:absolute;border-radius:50%;filter:blur(100px);opacity:.3;
+    animation:orbFloat 12s ease-in-out infinite;
+  }
+  .orb-1{width:500px;height:500px;background:var(--accent);top:-10%;left:-15%;animation-delay:0s}
+  .orb-2{width:400px;height:400px;background:var(--accent2);top:40%;right:-10%;animation-delay:-4s}
+  .orb-3{width:350px;height:350px;background:var(--accent3);bottom:-10%;left:30%;animation-delay:-8s}
+  .orb-4{width:300px;height:300px;background:var(--green);top:60%;left:-5%;animation-delay:-6s}
+
+  @keyframes orbFloat{
+    0%,100%{transform:translate(0,0) scale(1)}
+    25%{transform:translate(40px,-30px) scale(1.1)}
+    50%{transform:translate(-20px,20px) scale(.95)}
+    75%{transform:translate(-30px,-10px) scale(1.05)}
+  }
+
+  /* Floating particles */
+  .particles{position:absolute;inset:0}
+  .particle{
+    position:absolute;width:3px;height:3px;border-radius:50%;
+    background:var(--accent);animation:particleFloat 8s ease-in-out infinite;
+  }
+  @keyframes particleFloat{
+    0%,100%{transform:translateY(0) scale(1);opacity:0}
+    20%{opacity:.8}
+    80%{opacity:.2}
+    100%{transform:translateY(-600px) scale(0);opacity:0}
+  }
+
+  .container{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+  /* === TYPOGRAPHY === */
+  h1,h2,h3{font-weight:700;line-height:1.15}
+  .gradient-text{
+    background:linear-gradient(135deg,#8ea2ff 0%,#7c8cff 45%,#a97cff 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .gradient-text-green{
+    background:linear-gradient(135deg,#9aa6ff 0%,#a97cff 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+
+  /* === BUTTONS === */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+    padding:13px 28px;border-radius:var(--radius-sm);font-weight:600;
+    font-size:.95rem;text-decoration:none;cursor:pointer;
+    transition:all .3s cubic-bezier(.4,0,.2,1);border:none;font-family:inherit;
+    position:relative;overflow:hidden;white-space:nowrap;
+  }
+  .btn::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(255,255,255,0),rgba(255,255,255,.08),rgba(255,255,255,0));
+    transform:translateX(-100%);transition:transform .6s;
+  }
+  .btn:hover::after{transform:translateX(100%)}
+
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent) 0%,#7c8cff 100%);
+    color:#fff;box-shadow:0 0 30px rgba(124,140,255,.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(124,140,255,.4)}
+
+  .btn-pulse{
+    animation:btnPulse 3s ease-in-out infinite;
+  }
+  @keyframes btnPulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(124,140,255,.4)}
+    50%{box-shadow:0 0 0 18px rgba(124,140,255,0)}
+  }
+
+  .btn-outline{
+    background:transparent;color:var(--text);border:1px solid var(--border-light);
+  }
+  .btn-outline:hover{background:var(--bg-card2);border-color:#3a3a44}
+
+  .btn-lg{padding:16px 36px;font-size:1.05rem;border-radius:var(--radius)}
+  @media(max-width:600px){.btn-lg{padding:14px 28px;font-size:1rem}}
+
+
+  /* === NAV DROPDOWN === */
+  .nav-dropdown{position:relative}
+  .drop-trigger{cursor:pointer}
+  .drop-menu{
+    display:none;position:absolute;top:100%;left:0;min-width:240px;
+    background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);
+    padding:8px 0;z-index:200;max-height:400px;overflow-y:auto;
+    box-shadow:0 12px 40px rgba(0,0,0,.5);
+  }
+  .nav-dropdown:hover .drop-menu{display:block}
+  .drop-menu a{
+    display:block;padding:10px 18px;color:var(--text-dim)!important;
+    font-size:.84rem!important;white-space:nowrap;transition:all .2s;
+  }
+  .drop-menu a:hover{background:var(--bg-card2);color:var(--text)!important}
+  @media(max-width:768px){
+    .drop-menu{position:static;background:transparent;border:none;box-shadow:none;padding:0 0 0 16px}
+    .drop-menu a{padding:8px 0;font-size:.82rem!important}
+  }
+  /* === HEADER === */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    background:rgba(11,11,13,.75);border-bottom:1px solid var(--border);
+    transition:transform .3s;
+  }
+  header .container{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .logo{font-weight:800;font-size:1.2rem;display:flex;align-items:center;gap:8px;z-index:101}
+  .logo-icon{flex-shrink:0;filter:drop-shadow(0 0 8px rgba(124,140,255,.4))}
+  @media(max-width:480px){.logo{font-size:1rem}.logo-icon{width:26px;height:26px}}
+  nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--text-dim);text-decoration:none;font-weight:500;font-size:.88rem;transition:color .2s}
+  nav a:hover{color:var(--text)}
+  .nav-cta{padding:9px 22px!important;font-size:.85rem!important}
+
+  /* Hamburger */
+  .hamburger{display:none;z-index:101;background:none;border:none;cursor:pointer;padding:8px}
+  .hamburger span{
+    display:block;width:24px;height:2px;background:var(--text);border-radius:2px;
+    transition:all .3s;margin:5px 0;
+  }
+  .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+  .hamburger.active span:nth-child(2){opacity:0}
+  .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+  /* === SECTIONS === */
+  section{padding:100px 0}
+  @media(max-width:768px){section{padding:64px 0}}
+
+  /* === HERO (new.smartbot.by) === */
+  .hero{
+    position:relative;padding:84px 0 96px;overflow:hidden;text-align:left;
+    display:grid;align-items:center;
+    min-height:min(calc(100vh - 64px),940px);
+  }
+  /* фон первого экрана: «диспетчерская» */
+  .hero__bg{position:absolute;inset:0;z-index:0}
+  .hero__bg img{width:100%;height:100%;object-fit:cover;object-position:66% 52%}
+  /* видео-петля: над постером, под скримом */
+  .hero__video{
+    position:absolute;inset:0;z-index:1;width:100%;height:100%;
+    object-fit:cover;object-position:66% 52%;opacity:0;
+    transition:opacity .6s ease;pointer-events:none;
+  }
+  .hero__video.is-on{opacity:1}
+  .hero--static .hero__video{display:none}
+  /* деликатный скрим слева — текст читается без «плашки» */
+  .hero::before{
+    content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:
+      linear-gradient(90deg,
+        rgba(11,11,13,.94) 0%,rgba(11,11,13,.80) 30%,rgba(11,11,13,.46) 58%,
+        rgba(11,11,13,.18) 82%,rgba(11,11,13,.05) 100%),
+      radial-gradient(120% 130% at 4% 46%,
+        rgba(11,11,13,.85) 0%,rgba(11,11,13,.45) 46%,rgba(11,11,13,0) 72%);
+  }
+  .hero::after{
+    content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--border),transparent);
+  }
+  .hero__grid{
+    position:relative;z-index:3;display:grid;
+    grid-template-columns:minmax(0,1fr);gap:48px;align-items:center;
+  }
+  .hero__copy{max-width:660px}
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--text-dim);margin-bottom:18px;
+  }
+  .hero .eyebrow::before{content:'';width:26px;height:1px;background:var(--border-light)}
+  .hero h1{
+    font-size:clamp(2.15rem,4.9vw,3.75rem);line-height:1.05;font-weight:800;
+    letter-spacing:-.035em;margin:0 0 22px;max-width:none;
+  }
+  .hero .hero__sub{
+    color:var(--text-dim);font-size:clamp(1rem,1.35vw,1.16rem);
+    max-width:560px;margin:0 0 34px;line-height:1.65;
+  }
+  .hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px}
+  /* кнопки первого экрана — как на new.smartbot.by (белая primary + графитовая ghost) */
+  .hero__actions .btn-primary{
+    background:#ffffff;color:#0b0b0d;
+    box-shadow:0 12px 30px rgba(255,255,255,.12);
+  }
+  .hero__actions .btn-primary:hover{
+    background:#eef0ff;transform:translateY(-2px);
+    box-shadow:0 18px 40px rgba(255,255,255,.18);
+  }
+  .hero__actions .btn-outline{
+    background:rgba(255,255,255,.045);border:1px solid var(--border-light);color:var(--text);
+    backdrop-filter:blur(10px);
+  }
+  .hero__actions .btn-outline:hover{background:rgba(255,255,255,.09);border-color:var(--border-light)}
+  .hero__stats{
+    display:flex;flex-wrap:wrap;gap:34px;padding-top:30px;
+    border-top:1px solid var(--border);max-width:560px;
+  }
+  .hero__stats .stat{text-align:left}
+  .hero__stats .stat-value{font-size:1.55rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .hero__stats .stat-label{font-size:.86rem;color:var(--text-dim);margin-top:4px}
+  @media(max-width:768px){
+    .hero{padding:56px 0 64px;min-height:0}
+    .hero__grid{gap:40px}
+    .hero__bg img,.hero__video{object-position:62% 42%}
+    .hero h1{font-size:2.15rem}
+    .hero__stats{gap:24px}
+  }
+  @media(max-width:640px){
+    .hero__video{display:none!important}
+    .hero__actions .btn{width:100%}
+  }
+
+  /* === SECTION HEADER === */
+  .section-header{text-align:center;margin-bottom:56px}
+  @media(max-width:768px){.section-header{margin-bottom:36px}}
+  .section-header h2{font-size:clamp(1.6rem,3.5vw,2.6rem);margin-bottom:14px;letter-spacing:-.015em}
+  .section-header p{color:var(--text-dim);font-size:clamp(.9rem,1.5vw,1.1rem);max-width:500px;margin:0 auto}
+
+  /* === FEATURES === */
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.features-grid{grid-template-columns:1fr}}
+
+  .feature-card{
+    background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:28px 24px;transition:all .4s cubic-bezier(.4,0,.2,1);
+    position:relative;overflow:hidden;cursor:default;
+  }
+  @media(max-width:480px){.feature-card{padding:22px 18px}}
+
+  .feature-card::before{
+    content:'';position:absolute;inset:-1px;border-radius:inherit;
+    background:linear-gradient(135deg,rgba(124,140,255,.3),rgba(169,124,255,.3),rgba(142,162,255,.3));
+    z-index:-1;opacity:0;transition:opacity .4s;
+  }
+  .feature-card:hover::before{opacity:1}
+  .feature-card:hover{border-color:transparent}
+  .feature-card:hover .feature-icon{transform:scale(1.1) rotate(-5deg)}
+
+  /* Inner glow */
+  .feature-card::after{
+    content:'';position:absolute;inset:0;border-radius:inherit;
+    background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(124,140,255,.08),transparent 50%);
+    opacity:0;transition:opacity .4s;
+  }
+  .feature-card:hover::after{opacity:1}
+
+  .feature-icon{
+    width:50px;height:50px;border-radius:var(--radius-sm);
+    display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+    margin-bottom:18px;position:relative;z-index:1;transition:all .4s;
+  }
+  @media(max-width:480px){.feature-icon{width:42px;height:42px;font-size:1.2rem;margin-bottom:14px}}
+  .fi-blue{background:linear-gradient(135deg,rgba(124,140,255,.15),rgba(124,140,255,.05));color:#9aa6ff}
+  .fi-green{background:linear-gradient(135deg,rgba(124,140,255,.15),rgba(124,140,255,.05));color:#9aa6ff}
+  .fi-purple{background:linear-gradient(135deg,rgba(169,124,255,.15),rgba(169,124,255,.05));color:#b08cff}
+
+  .feature-card h3{font-size:1.1rem;margin-bottom:8px;position:relative;z-index:1}
+  @media(max-width:480px){.feature-card h3{font-size:1rem}}
+  .feature-card p{color:var(--text-dim);font-size:.9rem;line-height:1.55;position:relative;z-index:1}
+
+  /* === HOW IT WORKS === */
+  .how{
+    background:linear-gradient(180deg,var(--bg-card) 0%,var(--bg) 100%);
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    position:relative;overflow:hidden;padding:80px 0;
+  }
+  @media(max-width:480px){.how{padding:48px 0}}
+  .how::before{
+    content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+    width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle,rgba(124,140,255,.06),transparent 70%);
+    pointer-events:none;
+  }
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.steps{grid-template-columns:1fr;gap:12px}}
+
+  .step{
+    text-align:center;padding:28px 16px;position:relative;
+    background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+    transition:all .4s;
+  }
+  @media(max-width:480px){.step{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:20px 18px}}
+  @media(max-width:480px){.step-num{display:none!important}}
+  .step:hover{border-color:var(--accent);background:var(--bg-card2)}
+
+  .step-num{
+    width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;font-weight:700;margin:0 auto 16px;
+    background:linear-gradient(135deg,rgba(124,140,255,.12),rgba(169,124,255,.12));
+    color:var(--accent);border:1px solid rgba(124,140,255,.2);
+    transition:all .4s;
+  }
+  @media(max-width:480px){.step-num{}}
+  .step:hover .step-num{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;border-color:transparent;box-shadow:0 0 24px rgba(124,140,255,.3);
+  }
+  .step h3{font-size:1rem;margin-bottom:6px}
+  @media(max-width:480px){.step h3{font-size:.95rem;margin-bottom:2px}}
+  .step p{color:var(--text-dim);font-size:.85rem}
+  @media(max-width:480px){.step p{font-size:.8rem}}
+
+
+  .case-thumb{
+    width:56px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0;
+    box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .3s;
+  }
+  .case-card:hover .case-thumb{transform:scale(1.08)}
+  @media(max-width:480px){.case-thumb{width:44px;height:44px;border-radius:10px}}
+  /* === USE CASES === */
+  .cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;grid-auto-rows:auto}
+  @media(max-width:1000px){.cases-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:700px){.cases-grid{grid-template-columns:1fr}}
+
+  .case-card{
+    background:rgba(255,255,255,.015);border:1px solid rgba(255,255,255,.05);border-radius:var(--radius);
+    padding:28px 24px;display:flex;gap:18px;align-items:flex-start;
+    transition:all .4s, opacity .5s ease, transform .5s ease;position:relative;overflow:hidden;
+  }
+  @media(max-width:480px){.case-card{padding:16px 14px;gap:10px;border-radius:12px}}
+  .case-card:hover{
+    border-color:var(--accent);
+    box-shadow:0 8px 32px rgba(0,0,0,.3),0 0 0 1px rgba(124,140,255,.15);
+    transform:translateY(-2px);
+  }
+
+  .case-emoji{font-size:2rem;flex-shrink:0;transition:transform .4s}
+  .case-card:hover .case-emoji{transform:scale(1.2) rotate(-8deg)}
+  @media(max-width:480px){.case-thumb{width:44px;height:44px;border-radius:10px}}
+  .case-content h3{font-size:1.05rem;margin-bottom:6px}
+  @media(max-width:480px){.case-content h3{font-size:.88rem}}
+  .case-content p{color:var(--text-dim);font-size:.9rem;line-height:1.5}
+  @media(max-width:480px){.case-content p{font-size:.82rem}}
+  .case-content{display:flex;flex-direction:column;flex:1}
+  .case-tag{
+    display:inline-block;padding:4px 10px;border-radius:100px;width:max-content;
+    font-size:.72rem;font-weight:600;margin-top:10px;
+    background:rgba(124,140,255,.1);color:#9aa6ff;border:1px solid rgba(124,140,255,.15);
+  }
+  .case-view{display:inline-flex;align-items:center;gap:4px;color:#fff;font-size:.76rem;font-weight:600;margin-top:auto;align-self:flex-end;padding:6px 14px;background:rgba(124,140,255,.15);border:1px solid rgba(124,140,255,.25);border-radius:100px;transition:all .3s}
+  .case-card:hover .case-view{gap:8px;background:rgba(124,140,255,.25);border-color:rgba(124,140,255,.4)}
+
+
+  
+
+  /* === PRICING === */
+  .pricing{text-align:center}
+  .pricing-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;align-items:start}
+  @media(max-width:960px){.pricing-cards{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
+  @media(max-width:480px){.pricing-cards{margin-top:32px}}
+
+  .price-card{
+    background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);
+    padding:36px 28px;text-align:left;transition:all .4s;position:relative;
+  }
+  @media(max-width:480px){.price-card{padding:28px 20px}}
+  .price-card:hover{border-color:var(--border-light)}
+
+  .price-card.featured{
+    border:2px solid transparent;
+    background:linear-gradient(var(--bg-card),var(--bg-card)) padding-box,
+               linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3)) border-box;
+    box-shadow:0 0 50px rgba(124,140,255,.12);
+  }
+
+  .price-badge{
+    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(135deg,var(--accent),#7c8cff);
+    color:#fff;padding:6px 18px;border-radius:100px;font-size:.78rem;font-weight:600;
+    animation:badgeGlow 2s ease-in-out infinite;
+  }
+  @keyframes badgeGlow{
+    0%,100%{box-shadow:0 0 12px rgba(124,140,255,.3)}
+    50%{box-shadow:0 0 24px rgba(124,140,255,.5)}
+  }
+
+  .price-header{margin-bottom:20px}
+  .price-header h3{font-size:1.2rem}
+  .price-header p{color:var(--text-dim);font-size:.85rem;margin-top:2px}
+
+  .price-amount{margin-bottom:20px}
+  .price-amount .price{font-size:2.8rem;font-weight:800;letter-spacing:-.02em}
+  @media(max-width:480px){.price-amount .price{font-size:2.2rem}}
+  .price-amount .period{color:var(--text-dim);font-size:.88rem}
+  .price-features{list-style:none;margin-bottom:28px}
+  .price-features li{
+    padding:7px 0;font-size:.9rem;display:flex;align-items:center;gap:10px;
+  }
+  @media(max-width:480px){.price-features li{font-size:.82rem;padding:5px 0}}
+  .price-features li::before{content:'✓';color:var(--green);font-weight:700;font-size:.85rem;flex-shrink:0}
+  .price-features li.disabled{color:var(--text-dim)}
+  .price-features li.disabled::before{content:'—';color:var(--text-dim)}
+  .price-card .btn{width:100%}
+
+  /* === TRIAL BANNER === */
+  .trial-banner{
+    background:linear-gradient(135deg,rgba(124,140,255,.06) 0%,rgba(169,124,255,.06) 50%,rgba(142,162,255,.06) 100%);
+    border:1px solid rgba(124,140,255,.18);border-radius:var(--radius-xl);
+    padding:clamp(28px,5vw,48px);text-align:center;margin-top:44px;
+    position:relative;overflow:hidden;
+  }
+  .trial-banner::before{
+    content:'';position:absolute;top:-100px;right:-100px;
+    width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(124,140,255,.1),transparent 70%);
+    pointer-events:none;
+  }
+  .trial-banner h3{font-size:clamp(1.2rem,2.5vw,1.5rem);margin-bottom:10px}
+  .trial-banner>p{color:var(--text-dim);margin-bottom:24px;font-size:clamp(.88rem,1.2vw,1rem);max-width:550px;margin-inline:auto}
+  .trial-periods{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+  .trial-period{
+    padding:14px 20px;border-radius:var(--radius);border:1px solid var(--border);
+    background:var(--bg-card);font-weight:600;font-size:.82rem;cursor:default;
+    transition:all .3s;text-align:center;min-width:110px;
+  }
+  @media(max-width:480px){.trial-period{min-width:80px;padding:12px 14px;font-size:.75rem}}
+  .trial-period.active{
+    border-color:var(--accent);
+    background:linear-gradient(135deg,rgba(124,140,255,.1),rgba(169,124,255,.1));
+    color:#9aa6ff;box-shadow:0 0 20px rgba(124,140,255,.1);
+  }
+  .trial-period .days{font-size:1.4rem;display:block;line-height:1.2}
+  @media(max-width:480px){.trial-period .days{font-size:1.1rem}}
+
+  /* === TECH === */
+  .tech{text-align:center;position:relative}
+  
+  
+  @media(max-width:480px){}
+  
+
+
+  /* === CONTACT FORM === */
+  .contact-form{max-width:600px;margin:0 auto}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  @media(max-width:560px){.form-row{grid-template-columns:1fr}}
+  .contact-form input,.contact-form textarea{
+    width:100%;padding:14px 18px;border-radius:var(--radius-sm);
+    background:var(--bg-card);border:1px solid var(--border);
+    color:var(--text);font-family:inherit;font-size:.95rem;
+    transition:border-color .3s;outline:none;
+  }
+  .contact-form input.error,.contact-form textarea.error{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.12)}
+  .contact-form input.valid,.contact-form textarea.valid{border-color:var(--green)}
+  .field-error{color:#ef4444;font-size:.8rem;margin-top:4px;display:none}
+  .field-error.show{display:block}
+  .contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent)}
+  .contact-form textarea{resize:vertical;margin-bottom:20px}
+  .contact-form .btn{width:100%}
+
+  /* === CTA === */
+  .cta{
+    text-align:center;padding-bottom:120px;padding-top:80px;
+    position:relative;
+  }
+  @media(max-width:768px){.cta{padding-bottom:80px;padding-top:60px}}
+  .cta h2{font-size:clamp(1.5rem,4vw,2.5rem);margin-bottom:14px}
+  .cta>p{color:var(--text-dim);font-size:clamp(.9rem,1.5vw,1.1rem);max-width:460px;margin:0 auto 28px}
+  .cta .btn-pulse{margin-bottom:14px}
+
+  /* === FOOTER === */
+  footer{
+    border-top:1px solid var(--border);padding:32px 0;
+    text-align:center;color:var(--text-dim);font-size:.85rem;
+  }
+  footer a{color:var(--text);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  /* === MOBILE NAV === */
+  @media(max-width:768px){
+    nav{
+      position:fixed;top:0;right:-100%;width:75%;max-width:320px;height:100vh;
+      background:rgba(16,16,20,.97);backdrop-filter:blur(20px);
+      flex-direction:column;padding:100px 32px 40px;gap:24px;
+      border-left:1px solid var(--border);transition:right .35s cubic-bezier(.4,0,.2,1);
+      z-index:100;
+    }
+    nav.open{right:0}
+    nav a{font-size:1.05rem}
+    .hamburger{display:block}
+    .nav-cta{margin-top:8px;width:100%}
+  }
+
+  /* === PARALLAX === */
+  .parallax-slow{transition:transform .1s linear;will-change:transform}
+
+  /* === SCROLL REVEAL === */
+  .reveal{
+    opacity:0;transform:translateY(30px);
+    transition:all .7s cubic-bezier(.4,0,.2,1);
+  }
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* === COUNTER ANIMATION === */
+  .counter{display:inline-block}
+
+  /* === FLOATING ELEMENTS === */
+  .float-element{
+    animation:floatEl 6s ease-in-out infinite;
+    position:absolute;pointer-events:none;z-index:0;
+  }
+  @keyframes floatEl{
+    0%,100%{transform:translateY(0) rotate(0deg)}
+    33%{transform:translateY(-20px) rotate(3deg)}
+    66%{transform:translateY(10px) rotate(-2deg)}
+  }
+
+  /* === GLOBAL GLOW LINES === */
+  .glow-line{
+    position:absolute;height:1px;width:100%;left:0;
+    background:linear-gradient(90deg,transparent,rgba(124,140,255,.08),transparent);
+    pointer-events:none;
+  }
+
+  /* Overlay when mobile menu open */
+  .nav-overlay{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);
+    z-index:99;
+  }
+  .nav-overlay.active{display:block}
+
+  /* === HIDDEN CASES === */
+  .case-hidden{display:none;opacity:0;transform:translateY(24px)}
+
+  /* Success animation */
+  @keyframes successIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes successPulse{0%,100%{box-shadow:0 0 0 0 rgba(124,140,255,.3)}50%{box-shadow:0 0 0 16px rgba(124,140,255,0)}}
+  @keyframes successCheck{from{stroke-dasharray:24;stroke-dashoffset:24}to{stroke-dashoffset:0}}
+  /* === LOAD MORE BTN === */
+  .load-more-btn{
+    display:inline-flex;align-items:center;gap:10px;padding:18px 48px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;border:none;border-radius:100px;font-weight:700;
+    font-size:1rem;cursor:pointer;font-family:inherit;
+    box-shadow:0 0 30px rgba(124,140,255,.35);
+    transition:all .3s;animation:btnPulse 3s ease-in-out infinite;
+  }
+  .load-more-btn:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(124,140,255,.35);border-color:var(--accent);background:linear-gradient(135deg,rgba(124,140,255,.35),rgba(169,124,255,.25))}
+  .load-more-btn.loaded-all{opacity:.35;pointer-events:none;background:var(--bg-card2);box-shadow:none;color:var(--text-dim);border-color:var(--border)}
+
+  /* === NOISE OVERLAY (премиум зернистость) === */
+  .noise-overlay{
+    position:fixed;inset:0;z-index:9997;pointer-events:none;opacity:.04;
+    background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:200px 200px;
+  }
+
+  /* === CUSTOM CURSOR GLOW === */
+  .cursor-glow{
+    position:fixed;pointer-events:none;z-index:9996;
+    width:350px;height:350px;border-radius:50%;
+    background:radial-gradient(circle,rgba(124,140,255,.07) 0%,rgba(169,124,255,.03) 40%,transparent 60%);
+    transform:translate(-50%,-50%);opacity:0;
+    transition:opacity .5s;
+    will-change:left,top;
+  }
+  body:hover .cursor-glow,body.touch .cursor-glow{opacity:0}
+  @media(hover:hover){body:not(.touch) .cursor-glow{opacity:1}}
+
+  /* === CURSOR DOT === */
+  .cursor-dot{
+    position:fixed;pointer-events:none;z-index:9998;
+    width:8px;height:8px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 14px var(--accent),0 0 28px rgba(124,140,255,.5);
+    transform:translate(-50%,-50%);
+    transition:width .2s,height .2s,background .2s;
+    will-change:left,top;
+  }
+  .cursor-dot.hover-link{width:20px;height:20px;background:var(--accent2)}
+
+  /* === SCROLL PROGRESS BAR === */
+  .scroll-progress{
+    position:fixed;top:0;left:0;height:2px;z-index:201;
+    background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3),var(--green2));
+    background-size:200% 100%;
+    width:0;box-shadow:0 0 12px rgba(124,140,255,.5);
+    animation:progressShimmer 2s linear infinite;
+  }
+  @keyframes progressShimmer{
+    0%{background-position:200% 0}
+    100%{background-position:0 0}
+  }
+
+  /* === 3D TILT === */
+  .tilt{
+    transform-style:preserve-3d;perspective:1200px;
+    transition:transform .15s ease-out,box-shadow .4s;
+  }
+  .tilt > *{transform:translateZ(0)}
+
+  /* === MAGNETIC BUTTONS === */
+  .magnetic{transition:transform .4s cubic-bezier(.33,1,.68,1)}
+
+  /* === FEATURED CARD GLOW PULSE === */
+  @keyframes featuredGlow{
+    0%,100%{box-shadow:0 0 30px rgba(124,140,255,.12),0 0 80px rgba(169,124,255,.06)}
+    50%{box-shadow:0 0 50px rgba(124,140,255,.2),0 0 120px rgba(142,162,255,.1)}
+  }
+  .price-card.featured.glow-pulse{animation:featuredGlow 3s ease-in-out infinite}
+
+  /* === SPLIT TEXT === */
+    display:inline-block;opacity:0;
+    transform:translateY(60px) rotateX(-70deg);
+    animation:charReveal .7s cubic-bezier(.33,1,.68,1) forwards;
+  }
+  @keyframes charReveal{
+    to{opacity:1;transform:translateY(0) rotateX(0)}
+  }
+
+  /* === FOOTER REVEAL === */
+  .footer-reveal{
+    position:relative;z-index:1;
+  }
+  .footer-reveal::before{
+    content:'';position:absolute;bottom:100%;left:0;right:0;height:120px;
+    background:linear-gradient(to top,var(--bg),transparent);
+    pointer-events:none;
+  }
+
+  /* === SMOOTH APPEAR STAGGER === */
+  .stagger > *{opacity:0;transform:translateY(24px)}
+  .stagger.visible > *{
+    animation:staggerIn .5s cubic-bezier(.33,1,.68,1) forwards;
+  }
+  @keyframes staggerIn{
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* === FLOATING ORBS V2 — more organic === */
+  @keyframes orbMorph{
+    0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}
+    25%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}
+    50%{border-radius:50% 50% 40% 60%/40% 50% 60% 50%}
+    75%{border-radius:70% 30% 60% 40%/30% 70% 40% 60%}
+  }
+  .orb{animation:orbFloat 12s ease-in-out infinite,orbMorph 14s ease-in-out infinite}
+
+  @media(max-width:768px){
+    .cursor-glow,.cursor-dot{display:none}
+  }
+
+  /* === FLOATING TECH ICONS === */
+  .floating-tech{
+    position:absolute;pointer-events:none;z-index:0;
+    font-size:2rem;opacity:.15;
+    animation:floatTech var(--fd,8s) ease-in-out infinite;
+    animation-delay:var(--fdel,0s);
+    filter:blur(.5px);
+  }
+  @keyframes floatTech{
+    0%,100%{transform:translateY(0) translateX(0) rotate(0deg)}
+    25%{transform:translateY(-30px) translateX(15px) rotate(5deg)}
+    50%{transform:translateY(-15px) translateX(-10px) rotate(-3deg)}
+    75%{transform:translateY(-40px) translateX(-5px) rotate(2deg)}
+  }
+
+  /* === LIVE GRADIENT TEXT === */
+  @keyframes gradientShift{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+  .gradient-text,.gradient-text-green{
+    background-size:200% 200%;
+    animation:gradientShift 4s ease infinite;
+  }
+
+  /* === RIPPLE EFFECT === */
+  .ripple{
+    position:absolute;border-radius:50%;
+    background:rgba(255,255,255,.25);
+    transform:scale(0);animation:rippleEffect .6s ease-out forwards;
+    pointer-events:none;
+  }
+  @keyframes rippleEffect{
+    to{transform:scale(4);opacity:0}
+  }
+
+  /* === SPOTLIGHT === */
+  .spotlight{
+    position:fixed;pointer-events:none;z-index:1;
+    width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle,rgba(124,140,255,.04) 0%,rgba(169,124,255,.015) 30%,transparent 60%);
+    transform:translate(-50%,-50%);
+    will-change:left,top;
+  }
+
+  /* === STAGGER CHILDREN === */
+  .stagger-children > *{
+    opacity:0;transform:translateY(30px);
+  }
+  .stagger-children.visible > *:nth-child(1){transition:all .5s .05s cubic-bezier(.33,1,.68,1)}
+  .stagger-children.visible > *:nth-child(2){transition:all .5s .1s cubic-bezier(.33,1,.68,1)}
+  .stagger-children.visible > *:nth-child(3){transition:all .5s .15s cubic-bezier(.33,1,.68,1)}
+  .stagger-children.visible > *:nth-child(4){transition:all .5s .2s cubic-bezier(.33,1,.68,1)}
+  .stagger-children.visible > *:nth-child(5){transition:all .5s .25s cubic-bezier(.33,1,.68,1)}
+  .stagger-children.visible > *:nth-child(6){transition:all .5s .3s cubic-bezier(.33,1,.68,1)}
+  .stagger-children.visible > *{opacity:1;transform:translateY(0)}
+
+
+
+  
+  /* === PRETTY SCROLLBAR === */
+  .drop-menu::-webkit-scrollbar{width:4px}
+  .drop-menu::-webkit-scrollbar-track{background:transparent}
+  .drop-menu::-webkit-scrollbar-thumb{
+    background:linear-gradient(180deg,var(--accent),var(--accent2));
+    border-radius:4px
+  }
+  .drop-menu::-webkit-scrollbar-thumb:hover{background:var(--accent2)}
+  /* Firefox */
+  .drop-menu{scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+
+  .cases-filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+  .filter-pill{
+    padding:8px 18px;border-radius:100px;font-size:.82rem;font-weight:600;
+    background:var(--bg-card);border:1px solid var(--border);color:var(--text-dim);
+    cursor:pointer;transition:all .25s;font-family:inherit;white-space:nowrap
+  }
+  .filter-pill:hover{border-color:var(--border-light);color:var(--text)}
+  .filter-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .cases-search{max-width:360px;margin:0 auto 20px;position:relative}
+  .cases-search input{
+    width:100%;padding:11px 16px 11px 40px;background:var(--bg-card);border:1px solid var(--border);
+    border-radius:100px;color:var(--text);font-family:inherit;font-size:.88rem;outline:none;
+    transition:border-color .3s
+  }
+  .cases-search input:focus{border-color:var(--accent)}
+  .cases-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.4}
+  .case-card.hidden-by-filter{display:none!important}
+
+  /* === TESTIMONIALS SLIDER === */
+  .testimonials{padding:100px 0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-card) 50%,var(--bg) 100%);position:relative;overflow:hidden}
+  @media(max-width:768px){.testimonials{padding:64px 0}}
+  .testimonials::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(124,140,255,.04),transparent 70%);pointer-events:none}
+  .testimonial-slider{max-width:640px;margin:48px auto 0;position:relative;z-index:1;overflow:hidden;border-radius:var(--radius-lg)}
+  .testimonial-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1);will-change:transform}
+  .testimonial-card{flex:0 0 100%;padding:40px 36px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);text-align:center;min-width:0}
+  @media(max-width:600px){.testimonial-card{padding:28px 20px}}
+  .testimonial-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto 16px;border:3px solid rgba(124,140,255,.2);box-shadow:0 0 20px rgba(124,140,255,.15)}
+  .testimonial-stars{color:#a97cff;font-size:1rem;letter-spacing:2px;margin-bottom:12px}
+  .testimonial-text{font-size:1.05rem;line-height:1.7;color:var(--text);margin-bottom:20px;font-style:italic;max-width:500px;margin-inline:auto}
+  @media(max-width:600px){.testimonial-text{font-size:.95rem}}
+  .testimonial-name{font-weight:700;color:var(--text);font-size:1rem}
+  .testimonial-role{color:var(--text-dim);font-size:.84rem;margin-top:2px}
+  .testimonial-nav{display:flex;justify-content:center;gap:10px;margin-top:24px}
+  .testimonial-dot{width:10px;height:10px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:all .3s;padding:0}
+  .testimonial-dot.active{background:var(--accent);width:28px;border-radius:5px;box-shadow:0 0 10px rgba(124,140,255,.4)}
+  .testimonial-arrows{display:flex;justify-content:center;gap:16px;margin-top:28px}
+  @media(min-width:601px){.testimonial-arrows{position:absolute;top:24px;left:-56px;right:-56px;transform:none;justify-content:space-between;margin-top:0;pointer-events:none}}
+  @media(min-width:900px){.testimonial-arrows{left:-76px;right:-76px}}
+  .testimonial-arrow{width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .3s;pointer-events:auto;flex-shrink:0}
+  .testimonial-arrow:hover{background:var(--bg-card2);border-color:var(--accent);color:var(--accent);box-shadow:0 0 16px rgba(124,140,255,.2)}
+
+  /* === STARS RATING === */
+  .stars-rating-badge{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;background:rgba(169,124,255,.08);border:1px solid rgba(169,124,255,.18);border-radius:100px;font-size:.88rem;font-weight:600;color:var(--text)}
+  .stars-rating-badge .stars{color:#a97cff;font-size:1.1rem;letter-spacing:1px}
+  .stars-rating-badge .score{color:#a97cff;font-weight:700;font-size:.92rem}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://smartbot.by/#business",
+      "name": "SmartBot",
+      "description": "Разработка Telegram-ботов и AI-автоматизаций под ключ",
+      "url": "https://smartbot.by",
+      "logo": "https://smartbot.by/smartbot-logo.png",
+      "image": "https://smartbot.by/smartbot-logo.png",
+      "foundingDate": "2016",
+      "areaServed": ["BY", "RU", "KZ"],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "47"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "availableLanguage": ["Russian"]
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://smartbot.by/#service",
+      "serviceType": "Разработка Telegram-ботов и AI-автоматизаций",
+      "provider": {
+        "@id": "https://smartbot.by/#business"
+      },
+      "areaServed": ["BY", "RU", "KZ"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://smartbot.by/#website",
+      "url": "https://smartbot.by",
+      "name": "SmartBot",
+      "publisher": {
+        "@id": "https://smartbot.by/#business"
+      }
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+ (function(m,e,t,r,i,k,a){
+ m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+ m[i].l=1*new Date();
+ for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+ k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+ })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111685351', 'ym');
+
+ ym(111685351, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/111685351" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N3GMLG7XC5"></script>
+<script>
+ window.dataLayer = window.dataLayer || [];
+ function gtag(){dataLayer.push(arguments);}
+ gtag('js', new Date());
+
+ gtag('config', 'G-N3GMLG7XC5');
+</script>
+</head>
+<body>
+
+<!-- Premium Effects -->
+<div class="noise-overlay"></div>
+<div class="cursor-glow"></div>
+<div class="cursor-dot"></div>
+<div class="scroll-progress"></div>
+
+<!-- Background Layers -->
+<div class="bg-layer bg-grid"></div>
+<div class="bg-layer">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+
+<!-- Spotlight -->
+<div class="spotlight"></div>
+
+<!-- Floating Tech Icons (hero) -->
+<div class="floating-tech" style="top:15%;left:8%;font-size:2.8rem;--fd:11s;--fdel:0s">⚡</div>
+<div class="floating-tech" style="top:25%;right:10%;font-size:2.2rem;--fd:9s;--fdel:-3s">🔗</div>
+<div class="floating-tech" style="top:55%;left:12%;font-size:1.8rem;--fd:10s;--fdel:-5s">💡</div>
+<div class="floating-tech" style="top:40%;right:8%;font-size:2.5rem;--fd:12s;--fdel:-7s">🚀</div>
+<div class="floating-tech" style="top:70%;left:75%;font-size:1.6rem;--fd:8s;--fdel:-2s">🔧</div>
+<div class="floating-tech" style="top:65%;left:20%;font-size:2rem;--fd:13s;--fdel:-4s">📡</div>
+
+<!-- Header -->
+<header>
+  <div class="container">
+    <div class="logo">
+      <svg class="logo-icon" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7c8cff"/>
+            <stop offset="50%" stop-color="#8f9dff"/>
+            <stop offset="100%" stop-color="#8ea2ff"/>
+          </linearGradient>
+          <linearGradient id="logoGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#9aa6ff"/>
+            <stop offset="100%" stop-color="#8ea2ff"/>
+          </linearGradient>
+        </defs>
+        <!-- Hex base -->
+        <path d="M16 2L27.5 8.5V21.5L16 28L4.5 21.5V8.5L16 2Z" fill="none" stroke="url(#logoGrad)" stroke-width="1.8" opacity="0.9"/>
+        <!-- Inner circuit lines -->
+        <path d="M16 6V14M16 18V26" stroke="url(#logoGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+        <path d="M10 11L14 15M18 17L22 21" stroke="url(#logoGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+        <path d="M22 11L18 15M14 17L10 21" stroke="url(#logoGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+        <!-- Glowing core -->
+        <circle cx="16" cy="16" r="3.5" fill="url(#logoGrad)" opacity="0.9">
+          <animate attributeName="r" values="3.5;4.5;3.5" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.9;0.6;0.9" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Outer glow dot -->
+        <circle cx="16" cy="16" r="7" fill="none" stroke="url(#logoGrad)" stroke-width="0.5" opacity="0">
+          <animate attributeName="r" values="7;14;7" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.3;0" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Bottom accent -->
+        <circle cx="16" cy="26" r="1.5" fill="url(#logoGrad2)" opacity="0">
+          <animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+      Smart<span style="color:var(--accent)">Bot</span>
+    </div>
+    <button class="hamburger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-overlay"></div>
+    <nav>
+      <a href="#features">Возможности</a>
+      <a href="#how">Процесс</a>
+      <div class="nav-dropdown">
+        <a href="#cases" class="drop-trigger">AI-решения ▾</a>
+        <div class="drop-menu">
+          <a href="automations/landing-bot.html">🌐 Лендинг под ключ</a>
+          <a href="automations/ai-assistant.html">🤖 AI-ассистент</a>
+          <a href="automations/knowledge-bot.html">🧠 База знаний</a>
+          <a href="automations/video-summary-bot.html">🎥 Саммари видео</a>
+          <a href="automations/ai-aggregator.html">⚡ Агрегатор нейронок</a>
+          <a href="automations/content-parser-bot.html">📡 Content Parser</a>
+          <a href="automations/ai-creative-hub.html">🤖 AI Creative Hub</a>
+          <a href="automations/auto-reels.html">🎬 Авто-рилсы</a>
+          <a href="automations/ai-catalog.html">🛍 AI-каталог</a>
+          <a href="automations/ai-secretary.html">📞 AI-секретарь</a>
+          <a href="automations/ai-music.html">🎵 Генератор музыки</a>
+          <a href="automations/ai-teacher.html">🎓 AI-учитель</a>
+          <a href="automations/ai-photo.html">📸 Проф. фото</a>
+          <a href="automations/ai-digest.html">📰 AI-дайджест</a>
+          <a href="automations/ai-interior.html">🏠 AI-дизайнер</a>
+          <a href="automations/ai-moderation.html">🛡 AI-модератор</a>
+          <a href="automations/ai-dubbing.html">🎤 Переозвучка</a>
+          <a href="automations/checkout-bot.html">💳 Чекаут-бот</a>
+          <a href="automations/feedback-bot.html">⭐ Feedback-бот</a>
+          <a href="automations/quiz-bot.html">🎯 Quiz Bot</a>
+          <a href="automations/mentor-bot.html">🌱 Mentor Bot</a>
+          <a href="automations/game-finder-bot.html">🔍 Game Finder</a>
+          <a href="automations/tournament-bot.html">🏟️ Tournament</a>
+          <a href="automations/shop-bot.html">🛒 ShopBot</a>
+          <a href="automations/booking-bot.html">📋 Smart Booking</a>
+          <a href="automations/lms-bot.html">🎓 LMS Bot</a>
+          <a href="automations/delivery-bot.html">🚕 Delivery Bot</a>
+          <a href="automations/trader-bot.html">💰 Trader Bot</a>
+          <a href="automations/clinic-bot.html">🏥 Clinic Bot</a>
+          <a href="automations/event-bot.html">🎫 Event Ticket</a>
+          <a href="automations/restaurant-bot.html">🍽️ Restaurant</a>
+          <a href="automations/realestate-bot.html">🏠 Real Estate</a>
+          <a href="automations/hr-bot.html">💼 HR Bot</a>
+        </div>
+      </div>
+      <a href="#pricing">Цены</a>
+      <a href="#cta" class="btn btn-primary nav-cta">Начать</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero (new.smartbot.by) -->
+  <section class="hero" id="hero">
+    <picture class="hero__bg" aria-hidden="true">
+      <source media="(max-width: 768px)" srcset="assets/img/hero/hero-main-mobile-900.webp">
+      <source media="(max-width: 1440px)" srcset="assets/img/hero/hero-main-1280.webp">
+      <img src="assets/img/hero/bg1.webp" alt="" width="1920" height="1072" fetchpriority="high" decoding="async">
+    </picture>
+    <video class="hero__video" id="heroVideo" aria-hidden="true" tabindex="-1"
+           autoplay muted loop playsinline preload="metadata" disablepictureinpicture
+           poster="assets/img/hero/bg1.webp">
+      <source src="assets/video/hero-loop-1080.mp4" type="video/mp4" media="(min-width: 1280px)">
+      <source src="assets/video/hero-loop-720p.mp4" type="video/mp4">
+    </video>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">Автоматизация процессов под ключ · на IT-рынке с 2016 года</span>
+        <h1>Автоматизируем рутину бизнеса<br><span class="gradient-text">от AI-агентов до аналитики</span></h1>
+        <p class="hero__sub">
+          Разработка под ключ: от идеи до запуска за 7 дней. AI-ассистенты и агенты, парсинг и мониторинг,
+          аналитика и отчёты, контент, интеграции — инструмент подбираем под задачу, а не наоборот.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn-primary btn-lg" href="#cta">Обсудить задачу</a>
+          <a class="btn btn-outline btn-lg" href="#cases">Смотреть решения</a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat"><div class="stat-value">7 дней</div><div class="stat-label">средний срок запуска</div></div>
+          <div class="stat"><div class="stat-value">24/7</div><div class="stat-label">поддержка после запуска</div></div>
+          <div class="stat"><div class="stat-value">2016</div><div class="stat-label">на IT-рынке с</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line" style="top:0"></div>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2><span class="gradient-text">AI и нейросети</span> в каждом боте</h2>
+        <p>Все проекты на реальных AI-технологиях: от генерации контента до полной автоматизации бизнеса</p>
+      </div>
+      <div class="features-grid stagger-children reveal">
+        <div class="feature-card"><div class="feature-icon fi-blue">🧠</div><h3>AI Генерация контента</h3><p>Текст, картинки, видео, музыка — 74+ нейросети в одном интерфейсе (GPT, Claude, Gemini, DALL-E, Kling, Suno)</p></div>
+        <div class="feature-card"><div class="feature-icon fi-green">📞</div><h3>AI Коммуникации 24/7</h3><p>Секретари, ассистенты, базы знаний — боты которые говорят как люди, бронируют, консультируют и принимают заказы</p></div>
+        <div class="feature-card"><div class="feature-icon fi-purple">🛒</div><h3>E-commerce под ключ</h3><p>Магазины в Telegram, чекаут-боты, AI-каталоги товаров с авто-обработкой фото и удалением фона</p></div>
+        <div class="feature-card"><div class="feature-icon fi-blue">🎓</div><h3>Обучение и HR</h3><p>AI-учителя, LMS-платформы, менторы, рекрутинг — весь цикл от онбординга до сертификации</p></div>
+        <div class="feature-card"><div class="feature-icon fi-green">📡</div><h3>Мониторинг и парсинг</h3><p>AI-фильтрация любых источников, авто-публикация в свои каналы, видео-дайджесты — без ручной работы</p></div>
+        <div class="feature-card"><div class="feature-icon fi-purple">🚀</div><h3>Разработка под ключ</h3><p>От идеи до продакшена за 7 дней. Python, PostgreSQL, Docker, API-интеграции — полный цикл. На рынке с 2016.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  
+
+  <!-- Unified Projects & AI Automations -->
+  <section class="use-cases" id="cases">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2><span class="gradient-text">AI-решения</span> для вашего бизнеса</h2>
+        <p>Реальные боты 24/7 и готовые AI-решения — кликайте чтобы узнать подробнее</p>
+      </div>
+
+      <div class="cases-filters reveal">
+        <button class="filter-pill active" data-filter="all">Все</button>
+        <button class="filter-pill" data-filter="content">📡 Контент и медиа</button>
+        <button class="filter-pill" data-filter="ecom">🛒 E-commerce</button>
+        <button class="filter-pill" data-filter="service">📞 Сервис и бизнес</button>
+        <button class="filter-pill" data-filter="edu">🎓 Обучение и HR</button>
+        <button class="filter-pill" data-filter="games">🎮 Игры</button>
+      </div>
+      <div class="cases-search reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="casesSearch" placeholder="Поиск по проектам...">
+      </div>
+      <div class="cases-grid">
+        <a href="automations/landing-bot.html" class="case-card reveal case-hidden" data-category="content" data-search="Лендинг под ключ бот сам генерит HTML ссылка референс текстовое описание несколько минут автомат Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/landing-bot.webp" alt="Лендинг под ключ" loading="lazy"><div class="case-content"><h3>Лендинг под ключ</h3><p>Бот сам генерит HTML по ссылке или описанию за минуты.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/photo-animation.html" class="case-card reveal case-hidden" data-category="content" data-search="Оживление фото анимация короткое видео из фото движение sound музыка без звука GIF Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/photo-animation.webp" alt="Оживление фото" loading="lazy"><div class="case-content"><h3>Оживление фото</h3><p>Фото → короткое видео со звуком или без.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-assistant.html" class="case-card reveal case-hidden" data-category="content" data-search="AI ассистент ChatGPT Claude Gemini умный бот Telegram нейросеть Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-assistant.webp" alt="AI-ассистент в Telegram" loading="lazy"><div class="case-content"><h3>AI-ассистент в Telegram</h3><p>ChatGPT/Claude/Gemini с контекстом диалога.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/knowledge-bot.html" class="case-card reveal case-hidden" data-category="content" data-search="база знаний RAG ответы документы FAQ бот Telegram Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/knowledge-bot.webp" alt="Бот по базе знаний" loading="lazy"><div class="case-content"><h3>Бот по базе знаний</h3><p>Ответы по вашим документам и FAQ 24/7.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/video-summary-bot.html" class="case-card reveal case-hidden" data-category="content" data-search="саммари видео встреч пересказ перевод Whisper конспект Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/video-summary-bot.webp" alt="Саммари видео встреч" loading="lazy"><div class="case-content"><h3>Саммари видео встреч</h3><p>Видео → конспект + перевод на любой язык.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-aggregator.html" class="case-card reveal case-hidden" data-category="content" data-search="агрегатор нейронок генерация контента GPT картинки видео озвучка все в одном Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-aggregator.webp" alt="Агрегатор нейронок" loading="lazy"><div class="case-content"><h3>Агрегатор нейронок</h3><p>Текст, картинки, видео, озвучка — всё в одном боте.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/content-parser-bot.html" class="case-card reveal case-hidden" data-category="content" data-search="Content Parser Bot мониторинг любых каналов AI-фильтрация редактирование постов рерайт авто-публикация в свои каналы 24/7 Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/parser-bot.webp" alt="Content Parser Bot" loading="lazy"><div class="case-content"><h3>Content Parser Bot</h3><p>AI фильтрует, редактирует и публикует в ваши каналы.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/auto-reels.html" class="case-card reveal case-hidden" data-category="content" data-search="Авто-рилсы для соцсетей Фото → сценарий → озвучка → аватар. Рилс за 2 минуты без съёмок. Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/auto-reels.webp" alt="Авто-рилсы для соцсетей" loading="lazy"><div class="case-content"><h3>Авто-рилсы для соцсетей</h3><p>Фото → сценарий → озвучка → аватар. Рилс за 2 минуты без съёмок.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/tattoo-preview.html" class="case-card reveal case-hidden" data-category="content" data-search="AI примерка тату татуировка фото тела эскиз наложение preview салон Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/tattoo-preview.webp" alt="AI Примерка тату" loading="lazy"><div class="case-content"><h3>AI Примерка тату</h3><p>Фото тела + эскиз → тату на коже за секунды.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-digest.html" class="case-card reveal case-hidden" data-category="content" data-search="AI-дайджест новостей Каждое утро видео-обзор с аватаром-ведущим по вашим темам. Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-digest.webp" alt="AI-дайджест новостей" loading="lazy"><div class="case-content"><h3>AI-дайджест новостей</h3><p>Каждое утро видео-обзор с аватаром-ведущим по вашим темам.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-dubbing.html" class="case-card reveal case-hidden" data-category="content" data-search="Переозвучка на 10 языков Видео → перевод → озвучка тем же голосом с липсинком. Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-dubbing.webp" alt="Переозвучка на 10 языков" loading="lazy"><div class="case-content"><h3>Переозвучка на 10 языков</h3><p>Видео → перевод → озвучка тем же голосом с липсинком.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-music.html" class="case-card reveal case-hidden" data-category="content" data-search="Генератор музыки Описание → уникальный трек без копирайта. Для рилсов и рекламы. Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-music.webp" alt="Генератор музыки" loading="lazy"><div class="case-content"><h3>Генератор музыки</h3><p>Описание → уникальный трек без копирайта. Для рилсов и рекламы.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-creative-hub.html" class="case-card reveal case-hidden" data-category="content" data-search="AI Creative Hub GPT-5.5 + генерация изображений + видео. Три нейросети в одном AI-ассистенте. Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-hub.webp" alt="AI Creative Hub" loading="lazy"><div class="case-content"><h3>AI Creative Hub</h3><p>GPT-5.5 + генерация изображений + видео. Три нейросети в одном AI-ассистенте.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-photo.html" class="case-card reveal case-hidden" data-category="content" data-search="Проф. фото из селфи 5 селфи → 50 фото в разных стилях. Замена полноценной фотосессии. Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-photo.webp" alt="Проф. фото из селфи" loading="lazy"><div class="case-content"><h3>Проф. фото из селфи</h3><p>5 селфи → 50 фото в разных стилях. Замена полноценной фотосессии.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-interior.html" class="case-card reveal case-hidden" data-category="content" data-search="AI-дизайнер интерьера Фото комнаты → 10 стилей + смета. Дизайн-проект за час. Контент" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-interior.webp" alt="AI-дизайнер интерьера" loading="lazy"><div class="case-content"><h3>AI-дизайнер интерьера</h3><p>Фото комнаты → 10 стилей + смета. Дизайн-проект за час.</p><span class="case-tag">Контент</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-catalog.html" class="case-card reveal case-hidden" data-category="ecom" data-search="AI-каталог товаров Фото на телефон → студийное фото на любом фоне. 50 товаров за час. E-com" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-catalog.webp" alt="AI-каталог товаров" loading="lazy"><div class="case-content"><h3>AI-каталог товаров</h3><p>Фото на телефон → студийное фото на любом фоне. 50 товаров за час.</p><span class="case-tag">E-com</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/shop-bot.html" class="case-card reveal case-hidden" data-category="ecom" data-search="ShopBot — магазин в TG Каталог, корзина и оплата прямо в мессенджере. E-commerce" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/shop-bot.webp" alt="ShopBot — магазин в TG" loading="lazy"><div class="case-content"><h3>ShopBot — магазин в TG</h3><p>Каталог, корзина и оплата прямо в мессенджере.</p><span class="case-tag">E-commerce</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/checkout-bot.html" class="case-card reveal case-hidden" data-category="ecom" data-search="чекаут бот оформление заказа апсейл корзина оплата E-commerce" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/checkout-bot.webp" alt="Чекаут-бот" loading="lazy"><div class="case-content"><h3>Чекаут-бот</h3><p>Оформление в 1 клик, апсейл, возврат корзин.</p><span class="case-tag">E-commerce</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/feedback-bot.html" class="case-card reveal case-hidden" data-category="ecom" data-search="отзывы feedback сбор отзывов видео-отзывы AI E-commerce" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/feedback-bot.webp" alt="Feedback-бот" loading="lazy"><div class="case-content"><h3>Feedback-бот</h3><p>Авто-сбор отзывов → видео-отзывы с AI.</p><span class="case-tag">E-commerce</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-secretary.html" class="case-card reveal case-hidden" data-category="service" data-search="AI-секретарь 24/7 Звонки и чат: бронирует, консультирует, принимает заказы. Бизнес" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-secretary.webp" alt="AI-секретарь 24/7" loading="lazy"><div class="case-content"><h3>AI-секретарь 24/7</h3><p>Звонки и чат: бронирует, консультирует, принимает заказы.</p><span class="case-tag">Бизнес</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-moderation.html" class="case-card reveal case-hidden" data-category="service" data-search="AI-модератор контента Проверка фото и текста: мат, нагота, спам. 10K проверок мгновенно. Безопасность" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-moderation.webp" alt="AI-модератор контента" loading="lazy"><div class="case-content"><h3>AI-модератор контента</h3><p>Проверка фото и текста: мат, нагота, спам. 10K проверок мгновенно.</p><span class="case-tag">Безопасность</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/booking-bot.html" class="case-card reveal case-hidden" data-category="service" data-search="Smart Booking — запись Запись клиентов, напоминания. Для салонов, клиник. Services" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/booking-bot.webp" alt="Smart Booking — запись" loading="lazy"><div class="case-content"><h3>Smart Booking — запись</h3><p>Запись клиентов, напоминания. Для салонов, клиник.</p><span class="case-tag">Services</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/delivery-bot.html" class="case-card reveal case-hidden" data-category="service" data-search="Delivery Bot — доставка Приём заказов, трекинг курьера, фотоотчёты. Logistics" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/delivery-bot.webp" alt="Delivery Bot — доставка" loading="lazy"><div class="case-content"><h3>Delivery Bot — доставка</h3><p>Приём заказов, трекинг курьера, фотоотчёты.</p><span class="case-tag">Logistics</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/event-bot.html" class="case-card reveal case-hidden" data-category="service" data-search="Event Ticket Bot — ивенты Продажа билетов, QR-коды, рассадка залов. Events" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/event-bot.webp" alt="Event Ticket Bot — ивенты" loading="lazy"><div class="case-content"><h3>Event Ticket Bot — ивенты</h3><p>Продажа билетов, QR-коды, рассадка залов.</p><span class="case-tag">Events</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/restaurant-bot.html" class="case-card reveal case-hidden" data-category="service" data-search="Restaurant Bot — общепит QR-меню, предзаказ, бронь, оплата счёта. HoReCa" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/restaurant-bot.webp" alt="Restaurant Bot — общепит" loading="lazy"><div class="case-content"><h3>Restaurant Bot — общепит</h3><p>QR-меню, предзаказ, бронь, оплата счёта.</p><span class="case-tag">HoReCa</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/realestate-bot.html" class="case-card reveal case-hidden" data-category="service" data-search="Real Estate Bot Каталог, фильтры, ипотечный калькулятор. Real Estate" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/realestate-bot.webp" alt="Real Estate Bot" loading="lazy"><div class="case-content"><h3>Real Estate Bot</h3><p>Каталог, фильтры, ипотечный калькулятор.</p><span class="case-tag">Real Estate</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/trader-bot.html" class="case-card reveal case-hidden" data-category="service" data-search="Trader Bot — трейдинг Сигналы, алерты, P&L без терминала. FinTech" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/trader-bot.webp" alt="Trader Bot — трейдинг" loading="lazy"><div class="case-content"><h3>Trader Bot — трейдинг</h3><p>Сигналы, алерты, P&L без терминала.</p><span class="case-tag">FinTech</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/clinic-bot.html" class="case-card reveal case-hidden" data-category="service" data-search="Clinic Bot — медицина Запись к врачу, напоминания, карточка пациента. HealthTech" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/clinic-bot.webp" alt="Clinic Bot — медицина" loading="lazy"><div class="case-content"><h3>Clinic Bot — медицина</h3><p>Запись к врачу, напоминания, карточка пациента.</p><span class="case-tag">HealthTech</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/ai-teacher.html" class="case-card reveal case-hidden" data-category="edu" data-search="AI-учитель / Обучение Скрипт → видео-лекция с виртуальным преподавателем. 30 языков. EdTech" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/ai-teacher.webp" alt="AI-учитель / Обучение" loading="lazy"><div class="case-content"><h3>AI-учитель / Обучение</h3><p>Скрипт → видео-лекция с виртуальным преподавателем. 30 языков.</p><span class="case-tag">EdTech</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/lms-bot.html" class="case-card reveal case-hidden" data-category="edu" data-search="LMS Bot — онлайн-школа Уроки, тесты, домашки, сертификаты. Всё в Telegram. EdTech" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/lms-bot.webp" alt="LMS Bot — онлайн-школа" loading="lazy"><div class="case-content"><h3>LMS Bot — онлайн-школа</h3><p>Уроки, тесты, домашки, сертификаты. Всё в Telegram.</p><span class="case-tag">EdTech</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/hr-bot.html" class="case-card reveal case-hidden" data-category="edu" data-search="HR Bot — рекрутинг Резюме, тесты, онбординг. Найм без рутины. HR Tech" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/hr-bot.webp" alt="HR Bot — рекрутинг" loading="lazy"><div class="case-content"><h3>HR Bot — рекрутинг</h3><p>Резюме, тесты, онбординг. Найм без рутины.</p><span class="case-tag">HR Tech</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/quiz-bot.html" class="case-card reveal case-hidden" data-category="edu" data-search="квиз викторина опрос геймификация тест команда обучение EdTech" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/quiz-bot.webp" alt="Quiz Bot — викторины" loading="lazy"><div class="case-content"><h3>Quiz Bot — викторины</h3><p>Викторины и квизы с геймификацией для команд.</p><span class="case-tag">EdTech</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/mentor-bot.html" class="case-card reveal case-hidden" data-category="edu" data-search="ментор наставник AI развитие сотрудник трекинг прогресс план HR" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/mentor-bot.webp" alt="Mentor Bot — наставник" loading="lazy"><div class="case-content"><h3>Mentor Bot — наставник</h3><p>AI-план развития и трекинг прогресса сотрудников.</p><span class="case-tag">HR</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/cs2-event-bot.html" class="case-card reveal case-hidden" data-category="games" data-search="Game Event Bot AI-балансировка команд, нейро-рейтинг игроков, авто-опросы. Полный цикл на нейросетях. Игры" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/cs2-bot.webp" alt="Game Event Bot" loading="lazy"><div class="case-content"><h3>Game Event Bot</h3><p>AI-балансировка команд, нейро-рейтинг игроков, авто-опросы.</p><span class="case-tag">Игры</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/game-finder-bot.html" class="case-card reveal case-hidden" data-category="games" data-search="поиск тиммейтов подбор игроков скилл роль игры Games" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/game-finder-bot.webp" alt="Game Finder Bot" loading="lazy"><div class="case-content"><h3>Game Finder Bot</h3><p>Подбор тиммейтов по скиллу. Tinder для геймеров.</p><span class="case-tag">Игры</span><span class="case-view">Подробнее →</span></div></a>
+        <a href="automations/tournament-bot.html" class="case-card reveal case-hidden" data-category="games" data-search="турнир киберспорт сетка расписание матчи результаты Игры Games" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.02)"><img class="case-thumb" src="img/tournament-bot.webp" alt="Tournament Bot" loading="lazy"><div class="case-content"><h3>Tournament Bot</h3><p>Авто-сетка, расписание, лайв-результаты турниров.</p><span class="case-tag">Игры</span><span class="case-view">Подробнее →</span></div></a>
+      </div>
+      <div style="text-align:center;margin-top:48px" class="reveal">
+        <button id="loadMore" class="btn btn-outline btn-lg" onclick="loadMore()">⚡ Загрузить ещё</button>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2><span class="gradient-text">Отзывы</span> клиентов</h2>
+        <p>Реальные истории от тех, кто уже работает со SmartBot</p>
+      </div>
+      <div class="testimonial-slider reveal" id="testimonialSlider">
+        <div class="testimonial-arrows">
+          <button class="testimonial-arrow" onclick="moveTestimonial(-1)" aria-label="Назад">←</button>
+          <button class="testimonial-arrow" onclick="moveTestimonial(1)" aria-label="Вперёд">→</button>
+        </div>
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-card">
+            <img src="img/testimonial-alex.webp" alt="Александр" class="testimonial-avatar" loading="lazy">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">«Отправил боту ссылку на лендинг конкурента — через 10 минут получил готовый HTML! Дизайн, вёрстка, форма связи — всё на уровне. Реально без моего участия.»</p>
+            <div class="testimonial-name">Александр</div>
+            <div class="testimonial-role">Лендинг под ключ</div>
+          </div>
+          <div class="testimonial-card">
+            <img src="img/testimonial-ekaterina.webp" alt="Екатерина" class="testimonial-avatar" loading="lazy">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">«Оживила свадебное фото — получилось трогательное видео с музыкой. Мама плакала. Отправила боту снимок и через минуту уже выкладывала в сторис.»</p>
+            <div class="testimonial-name">Екатерина</div>
+            <div class="testimonial-role">Оживление фото</div>
+          </div>
+          <div class="testimonial-card">
+            <img src="img/testimonial-mikhail.webp" alt="Михаил" class="testimonial-avatar" loading="lazy">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">«AI-ассистент заменил первую линию поддержки. ChatGPT обучен под наш продукт — клиенты думают что общаются с живым менеджером. 300+ диалогов в день на автомате.»</p>
+            <div class="testimonial-name">Михаил</div>
+            <div class="testimonial-role">AI-ассистент в Telegram</div>
+          </div>
+          <div class="testimonial-card">
+            <img src="img/testimonial-anna.webp" alt="Анна" class="testimonial-avatar" loading="lazy">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">«Загрузили в бота регламенты и FAQ — теперь сотрудники спрашивают у него, а не дёргают руководство. Ответы с цитатами из документов, самообучается.»</p>
+            <div class="testimonial-name">Анна</div>
+            <div class="testimonial-role">Бот по базе знаний</div>
+          </div>
+          <div class="testimonial-card">
+            <img src="img/testimonial-dmitry-m.webp" alt="Дмитрий" class="testimonial-avatar" loading="lazy">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">«Записали часовую встречу в Zoom — бот выдал тезисы, решения и action items с таймкодами. Перевёл на английский для зарубежного офиса. Экономия 40 минут после каждого созвона.»</p>
+            <div class="testimonial-name">Дмитрий</div>
+            <div class="testimonial-role">Саммари видео встреч</div>
+          </div>
+          <div class="testimonial-card">
+            <img src="img/testimonial-olga.webp" alt="Ольга" class="testimonial-avatar" loading="lazy">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">«AI-секретарь отвечает на звонки 24/7 — бронирует, консультирует, принимает заказы. Голос не отличить от человеческого. Клиенты в восторге, администратор свободен.»</p>
+            <div class="testimonial-name">Ольга</div>
+            <div class="testimonial-role">AI-секретарь для бизнеса</div>
+          </div>
+        </div>
+        <div class="testimonial-nav" id="testimonialNav">
+          <button class="testimonial-dot active" onclick="goToTestimonial(0)"></button>
+          <button class="testimonial-dot" onclick="goToTestimonial(1)"></button>
+          <button class="testimonial-dot" onclick="goToTestimonial(2)"></button>
+          <button class="testimonial-dot" onclick="goToTestimonial(3)"></button>
+          <button class="testimonial-dot" onclick="goToTestimonial(4)"></button>
+          <button class="testimonial-dot" onclick="goToTestimonial(5)"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="how" id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Стоимость <span class="gradient-text">обсуждается</span></h2>
+        <p>Каждый проект уникален. Показываем демо MVP — если нравится, обсуждаем бюджет. Оплата частями. Запуск от 7 дней. Вечная поддержка.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h3>Обсуждаем задачу</h3>
+          <p>Бесплатная консультация. Разбираем что нужно именно вам.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <h3>Показываем демо</h3>
+          <p>MVP-версия за 3-5 дней. Вы видите результат до оплаты.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h3>Считаем бюджет</h3>
+          <p>Индивидуальный расчёт. Оплата частями. Прозрачно и честно.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">4</div>
+          <h3>Запускаем за 7 дней</h3>
+          <p>Полный цикл: разработка → тесты → ваш бот в продакшене.</p>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  
+
+  <!-- Final CTA -->
+  <section class="cta" id="cta" style="padding:80px 0 100px">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Готовы <span class="gradient-text">автоматизироваться?</span></h2>
+        <p style="max-width:700px">Оставьте заявку — обсудим задачу и покажем демо за 3 дня</p>
+      </div>
+      <form id="contactForm" class="contact-form reveal" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div><input type="text" name="name" placeholder="Ваше имя" required><span class="field-error">Минимум 2 символа</span></div>
+          <div><input type="text" name="contact" placeholder="Telegram или телефон" required><span class="field-error">Укажите @username или телефон</span></div>
+        </div>
+        <div><textarea name="message" placeholder="Опишите задачу. Что должен делать бот?" rows="4" required></textarea><span class="field-error">Минимум 10 символов</span></div>
+        <button type="submit" class="btn btn-primary btn-lg btn-pulse">🚀 Отправить заявку</button>
+      </form>
+      <div id="formSuccess" style="display:none;text-align:center;padding:48px 24px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);animation:successIn .5s cubic-bezier(.33,1,.68,1)">
+        <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(124,140,255,.15),rgba(124,140,255,.05));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;animation:successPulse 2s ease-in-out infinite">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#7c8cff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation:successCheck .4s .2s cubic-bezier(.33,1,.68,1) both">
+            <path d="M4 12l6 6L20 6"/>
+          </svg>
+        </div>
+        <h3 style="font-size:1.4rem;font-weight:700;margin-bottom:8px;color:#fff">Заявка отправлена!</h3>
+        <p style="color:var(--text-dim);font-size:1rem;line-height:1.6;max-width:380px;margin:0 auto">Спасибо! Мы уже получили вашу заявку и&nbsp;свяжемся с&nbsp;вами в&nbsp;течение часа.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" style="display:flex;flex-direction:column;align-items:center;gap:12px">
+    <div class="stars-rating-badge">
+      <span class="stars">★★★★★</span>
+      <span class="score">5.0</span>
+      <span style="color:var(--text-dim);font-weight:400">— оценка клиентов</span>
+    </div>
+    <div style="font-size:.84rem;color:var(--text-dim)">© 2016–2026 SmartBot — разработка Telegram-ботов под ключ. На IT-рынке с 2016 года.</div>
+  </div>
+</footer>
+
+<script>
+// === HERO: видео-петля первого экрана (new.smartbot.by) ===
+(function(){
+  const heroVideo = document.getElementById('heroVideo');
+  if(!heroVideo) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const saveData = !!(conn && conn.saveData);
+  const canPlayMp4 = typeof heroVideo.canPlayType === 'function' &&
+                     heroVideo.canPlayType('video/mp4') !== '';
+  const useStaticPoster = reduceMotion || saveData || !canPlayMp4;
+
+  if(useStaticPoster){
+    // меньше движения / экономия трафика / нет поддержки видео -> остаётся постер
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.preload = 'none';
+    try{ heroVideo.pause(); }catch(err){}
+    const heroSection = heroVideo.closest('.hero');
+    if(heroSection) heroSection.classList.add('hero--static');
+    return;
+  }
+  const playing = heroVideo.play();
+  if(playing && typeof playing.then === 'function'){
+    playing.then(function(){ heroVideo.classList.add('is-on'); })
+           .catch(function(){ /* автоплей запрещён браузером — остаётся постер */ });
+  } else {
+    heroVideo.classList.add('is-on');
+  }
+  heroVideo.addEventListener('error', function(){ heroVideo.classList.remove('is-on'); }, true);
+})();
+
+// === PREMIUM: CUSTOM CURSOR ===
+(function(){
+  if(window.matchMedia('(max-width:768px)').matches) return;
+  const glow = document.querySelector('.cursor-glow');
+  const dot = document.querySelector('.cursor-dot');
+  if(!glow || !dot) return;
+
+  let mx = 0, my = 0;
+  let gx = 0, gy = 0, dx = 0, dy = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+  });
+
+  // Check if hovering over link/button
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest('a, button, .tilt, .case-card, .feature-card, .price-card');
+    if(el) dot.classList.add('hover-link');
+  });
+  document.addEventListener('mouseout', e => {
+    const el = e.target.closest('a, button, .tilt, .case-card, .feature-card, .price-card');
+    if(el) dot.classList.remove('hover-link');
+  });
+
+  function animate(){
+    gx += (mx - gx) * .08;
+    gy += (my - gy) * .08;
+    dx += (mx - dx) * .25;
+    dy += (my - dy) * .25;
+    glow.style.left = gx + 'px';
+    glow.style.top = gy + 'px';
+    dot.style.left = dx + 'px';
+    dot.style.top = dy + 'px';
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+})();
+
+// === PREMIUM: 3D TILT ON CARDS ===
+(function(){
+  const cards = document.querySelectorAll('.feature-card, .case-card, .price-card, .step');
+  cards.forEach(card => {
+    card.classList.add('tilt');
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(1200px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateZ(4px) translateY(-6px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1200px) rotateY(0) rotateX(0) translateZ(0) translateY(0)';
+    });
+  });
+})();
+
+// === PREMIUM: MAGNETIC BUTTONS ===
+(function(){
+  const btns = document.querySelectorAll('.btn-primary.btn-lg, .btn-pulse');
+  btns.forEach(btn => {
+    btn.classList.add('magnetic');
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      btn.style.transform = `translate(${x * 10}px, ${y * 8}px) translateY(-2px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = 'translate(0, 0)';
+    });
+  });
+})();
+
+// === PREMIUM: SCROLL PROGRESS ===
+(function(){
+  const bar = document.querySelector('.scroll-progress');
+  if(!bar) return;
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const p = h > 0 ? (window.pageYOffset / h) * 100 : 0;
+    bar.style.width = p + '%';
+  }, {passive:true});
+})();
+
+// === PREMIUM: PULSE GLOW ON FEATURED CARD ===
+(function(){
+  const featured = document.querySelector('.price-card.featured');
+  if(featured) featured.classList.add('glow-pulse');
+})();
+
+// === MOBILE MENU ===
+const hamburger = document.querySelector('.hamburger');
+const nav = document.querySelector('nav');
+const overlay = document.querySelector('.nav-overlay');
+function toggleMenu(){
+  hamburger.classList.toggle('active');
+  nav.classList.toggle('open');
+  overlay.classList.toggle('active');
+  document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+}
+hamburger.addEventListener('click', toggleMenu);
+overlay.addEventListener('click', toggleMenu);
+document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', ()=>{
+  if(nav.classList.contains('open')) toggleMenu();
+}));
+
+// === FEATURE CARD MOUSE GLOW ===
+document.querySelectorAll('.feature-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+});
+
+// === SCROLL REVEAL ===
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// === COUNTER ANIMATION ===
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const counter = entry.target;
+      const target = +counter.dataset.target;
+      const duration = 2000;
+      const start = performance.now();
+      function update(now){
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        counter.textContent = Math.floor(eased * target) + '+';
+        if(progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+      counterObserver.unobserve(counter);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+
+// === PARALLAX ON SCROLL ===
+function updateParallax(){
+  const scrolled = window.pageYOffset;
+  document.querySelectorAll('.orb').forEach((orb, i) => {
+    const speed = 0.03 + i * 0.015;
+    orb.style.transform = `translateY(${scrolled * speed}px)`;
+  });
+}
+window.addEventListener('scroll', updateParallax, { passive: true });
+
+
+// === PREMIUM: SPOTLIGHT TRACKING ===
+(function(){
+  if(window.matchMedia('(max-width:768px)').matches) return;
+  const spot = document.querySelector('.spotlight');
+  if(!spot) return;
+  let sx = 0, sy = 0;
+  document.addEventListener('mousemove', e => {
+    sx += (e.clientX - sx) * .05;
+    sy += (e.clientY - sy) * .05;
+    spot.style.left = sx + 'px';
+    spot.style.top = sy + 'px';
+  });
+  // Only show in hero area
+  window.addEventListener('scroll', ()=>{
+    spot.style.opacity = window.pageYOffset < 600 ? '1' : '0';
+  }, {passive:true});
+})();
+
+// === PREMIUM: RIPPLE ON CLICK ===
+(function(){
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.btn');
+    if(!btn) return;
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    const r = btn.getBoundingClientRect();
+    const size = Math.max(r.width, r.height);
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - r.left - size/2) + 'px';
+    ripple.style.top = (e.clientY - r.top - size/2) + 'px';
+    btn.appendChild(ripple);
+    ripple.addEventListener('animationend', ()=> ripple.remove());
+  });
+})();
+
+
+document.querySelectorAll('.filter-pill').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-pill').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+    applyFilter(btn.dataset.filter);
+  });
+});
+document.getElementById('casesSearch').addEventListener('input',function(e){
+  doSearch(e.target.value);
+});
+
+// === PREMIUM: STAGGER OBSERVER ===
+(function(){
+  const staggerObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, {threshold:.15});
+  document.querySelectorAll('.stagger-children').forEach(el => staggerObserver.observe(el));
+})();
+
+// === HEADER HIDE/SHOW ON SCROLL ===
+let lastScroll = 0;
+const header = document.querySelector('header');
+window.addEventListener('scroll', ()=>{
+  const now = window.pageYOffset;
+  if(now > lastScroll && now > 200){
+    header.style.transform = 'translateY(-100%)';
+  } else {
+    header.style.transform = 'translateY(0)';
+  }
+  lastScroll = now;
+}, { passive: true });
+</script>
+
+<script>
+// === TESTIMONIALS SLIDER ===
+(function(){
+  let current = 0;
+  const total = 6;
+  let timer;
+  const track = document.getElementById('testimonialTrack');
+  const dots = document.querySelectorAll('#testimonialNav .testimonial-dot');
+  
+  if(!track){console.warn('no testimonial track'); return;}
+  
+  let dragging = false, startX = 0, startTranslate = 0;
+  
+  function go(idx, instant){
+    current = ((idx % total) + total) % total;
+    track.style.transition = instant ? 'none' : 'transform .5s cubic-bezier(.4,0,.2,1)';
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    dots.forEach(function(d,i){ d.classList.toggle('active', i === current); });
+    resetTimer();
+  }
+  
+  window.moveTestimonial = function(dir){ go(current + dir); };
+  window.goToTestimonial = function(idx){ go(idx); };
+  
+  function resetTimer(){
+    clearInterval(timer);
+    timer = setInterval(function(){ go(current + 1); }, 5000);
+  }
+  
+  function dragStart(x){
+    dragging = true; startX = x;
+    startTranslate = current * track.offsetWidth;
+    track.style.transition = 'none';
+  }
+  function dragMove(x){
+    if(!dragging) return;
+    var dx = startX - x;
+    track.style.transform = 'translateX(-' + (startTranslate + dx) + 'px)';
+  }
+  function dragEnd(x){
+    if(!dragging) return;
+    dragging = false;
+    var diff = startX - x;
+    go(current + (Math.abs(diff) > 50 ? (diff > 0 ? 1 : -1) : 0));
+  }
+  
+  // Mouse
+  track.addEventListener('mousedown', function(e){ e.preventDefault(); dragStart(e.clientX); });
+  window.addEventListener('mousemove', function(e){ dragMove(e.clientX); });
+  window.addEventListener('mouseup', function(e){ dragEnd(e.clientX); });
+  // Touch
+  track.addEventListener('touchstart', function(e){ dragStart(e.touches[0].clientX); }, {passive:true});
+  track.addEventListener('touchmove', function(e){ dragMove(e.touches[0].clientX); }, {passive:true});
+  track.addEventListener('touchend', function(e){ dragEnd(e.changedTouches[0].clientX); });
+  
+  resetTimer();
+})();
+
+// === FORM & LOADMORE ===
+let visible = 6;
+const batch = 6;
+
+async function submitForm(e){
+  e.preventDefault();
+  const form = document.getElementById('contactForm');
+  const btn = form.querySelector('button[type=submit]');
+  
+  form.querySelectorAll('.field-error').forEach(el=>el.classList.remove('show'));
+  form.querySelectorAll('.error,.valid').forEach(el=>el.classList.remove('error','valid'));
+  
+  let valid=true;
+  const name=form.querySelector('[name=name]');
+  const contact=form.querySelector('[name=contact]');
+  const message=form.querySelector('[name=message]');
+  
+  if(!name.value.trim()||name.value.trim().length<2){
+    name.classList.add('error');
+    name.parentElement.querySelector('.field-error').classList.add('show');
+    valid=false;
+  }else{name.classList.add('valid')}
+  
+  if(!contact.value.trim()||(!contact.value.includes('@')&&!contact.value.includes('+'))){
+    contact.classList.add('error');
+    contact.parentElement.querySelector('.field-error').classList.add('show');
+    valid=false;
+  }else{contact.classList.add('valid')}
+  
+  if(!message.value.trim()||message.value.trim().length<10){
+    message.classList.add('error');
+    message.parentElement.querySelector('.field-error').classList.add('show');
+    valid=false;
+  }else{message.classList.add('valid')}
+  
+  if(!valid) return;
+  
+  const data = new FormData(form);
+  const json = {};
+  data.forEach((v,k)=>json[k]=v);
+  btn.disabled = true;
+  btn.textContent = '⏳ Отправка...';
+  try{
+    const resp = await fetch('/api/contact', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(json)
+    });
+    if(!resp.ok) throw new Error('HTTP ' + resp.status);
+    form.style.display='none';
+    document.getElementById('formSuccess').style.display='block';
+  }catch(err){
+    alert('Ошибка отправки: ' + err.message + '\n\nНапишите в Telegram @smart_requests_bot');
+    console.error(err);
+    btn.disabled = false;
+    btn.textContent = '🚀 Отправить заявку';
+  }
+}
+
+const BATCH = 6;
+let currentVisible = 0;
+
+function getVisibleCards(){
+  const all = document.querySelectorAll('.case-card');
+  return [...all].filter(c=>!c.classList.contains('hidden-by-filter'));
+}
+
+function applyFilter(filter){
+  document.querySelectorAll('.case-card').forEach(c=>{
+    if(filter==='all'||c.dataset.category===filter){
+      c.classList.remove('hidden-by-filter');
+    }else{
+      c.classList.add('hidden-by-filter');
+    }
+  });
+  doSearch(document.getElementById('casesSearch').value);
+}
+
+function doSearch(query){
+  currentVisible = 0;
+  var q = query.toLowerCase().trim();
+  var all = document.querySelectorAll('.case-card');
+  // First pass: hide non-matching, unhide matching (respecting current filter)
+  var matching = [];
+  all.forEach(function(c){
+    if(c.classList.contains('hidden-by-filter')) return;
+    var txt = (c.dataset.search||'').toLowerCase();
+    if(!q || txt.indexOf(q)!==-1){
+      matching.push(c);
+    } else {
+      c.classList.add('case-hidden');
+      c.style.display='none';
+    }
+  });
+  // Show first BATCH from matching, hide the rest
+  matching.forEach(function(c,i){
+    c.classList.remove('case-hidden');
+    c.style.display='flex';
+    c.style.opacity='1';
+    c.style.transform='translateY(0)';
+    if(i >= BATCH){
+      c.classList.add('case-hidden');
+      c.style.display='none';
+    }
+  });
+  currentVisible = Math.min(BATCH, matching.length);
+  updateLoadMoreBtn();
+}
+
+function loadMore(){
+  var cards = [].filter.call(document.querySelectorAll('.case-card'), function(c){
+    return !c.classList.contains('hidden-by-filter') && c.classList.contains('case-hidden');
+  });
+  var next = Math.min(BATCH, cards.length);
+  for(var i=0;i<next;i++){
+    cards[i].classList.remove('case-hidden');
+    cards[i].style.display='flex';
+    cards[i].style.opacity='0';
+    cards[i].style.transform='translateY(24px)';
+    requestAnimationFrame(function(card){
+      return function(){
+        card.style.transition='all .5s cubic-bezier(.33,1,.68,1)';
+        card.style.opacity='1';
+        card.style.transform='translateY(0)';
+      };
+    }(cards[i]));
+  }
+  currentVisible += next;
+  updateLoadMoreBtn();
+}
+
+function updateLoadMoreBtn(){
+  var hidden = document.querySelectorAll('.case-card.case-hidden:not(.hidden-by-filter)');
+  var btn = document.getElementById('loadMore');
+  if(btn) btn.style.display = hidden.length===0 ? 'none' : '';
+}
+
+(function(){
+  var cards = document.querySelectorAll('.case-card');
+  cards.forEach(function(c,i){
+    c.classList.remove('case-hidden');
+    c.style.display='flex';
+    c.style.opacity='1';
+    c.style.transform='translateY(0)';
+    if(i>=BATCH){
+      c.classList.add('case-hidden');
+      c.style.display='none';
+    }
+  });
+  currentVisible = Math.min(BATCH, cards.length);
+  updateLoadMoreBtn();
+})();
+</script>
+
+<style>
+#cookieBar{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;display:none;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;max-width:1180px;margin:0 auto;background:#101014;color:#f4f5f7;border:1px solid #34343e;border-radius:16px;padding:16px 20px;box-shadow:0 20px 60px rgba(0,0,0,.5);font-size:.94rem;}
+#cookieBar.show{display:flex;}
+#cookieBar p{margin:0;color:#c9ccd6;max-width:70ch;}
+#cookieBar a{color:#9aa6ff;}
+#cookieAccept{border:1px solid #7c8cff;background:#7c8cff;color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;}
+#cookieAccept:hover{background:#5f6fd6;}
+</style>
+<div id="cookieBar" role="dialog" aria-live="polite" aria-label="Согласие на использование cookie">
+  <p>Мы используем cookie, чтобы сайт работал корректно и мы понимали, что вам интересно. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</p>
+  <button id="cookieAccept" type="button">Принять</button>
+</div>
+<script>
+(function(){var b=document.getElementById('cookieBar');if(!b)return;try{if(localStorage.getItem('smartbot_cookie_ok')==='1')return;}catch(e){}setTimeout(function(){b.classList.add('show');},800);document.getElementById('cookieAccept').addEventListener('click',function(){try{localStorage.setItem('smartbot_cookie_ok','1');}catch(e){}b.classList.remove('show');});})();
+</script>
+</body>
+</html>

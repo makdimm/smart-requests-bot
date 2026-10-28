@@ -184,7 +184,7 @@ CSS_TEMPLATE = '''<!DOCTYPE html>
     <form class="detail-form" id="detailForm" onsubmit="submitDetailForm(event)">
       <input type="text" name="name" placeholder="Ваше имя" required>
       <input type="text" name="contact" placeholder="Telegram или телефон" required>
-      <textarea name="message" placeholder="Что нужно сделать?" rows="3" required></textarea>
+      <textarea name="message" placeholder="Что нужно сделать? (необязательно)" rows="3"></textarea>
       <button type="submit" class="btn">🚀 Отправить заявку</button>
     </form>
     <div class="detail-success" id="detailSuccess">
@@ -215,6 +215,125 @@ async function submitDetailForm(e){{
   }}catch(e){{alert('Ошибка сети. Попробуйте позже.')}}
   btn.textContent='🚀 Отправить заявку';btn.disabled=false;
 }}
+</script>
+<style>
+.detail-form .field-wrap{position:relative;display:block;width:100%}
+.detail-form .field-error{color:#ef4444;font-size:.8rem;margin:6px 0 0;display:none;text-align:left}
+.detail-form .field-error.show{display:block}
+.detail-form input.error,.detail-form textarea.error{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.12)}
+.detail-form input.valid,.detail-form textarea.valid{border-color:var(--accent)}
+.detail-form .field-clear{position:absolute;right:10px;top:23px;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:50%;border:1px solid var(--border);
+  background:rgba(255,255,255,.06);color:var(--text-dim);cursor:pointer;
+  display:none;align-items:center;justify-content:center;padding:0}
+.detail-form .field-clear:hover{background:rgba(245,185,66,.16);color:var(--accent);border-color:var(--accent)}
+.detail-form .field-clear.show{display:flex}
+.detail-form input[name="contact"]{padding-right:48px}
+</style>
+<script>
+/* Общие правила валидации формы (как на главной) + маска телефона РБ/РФ + крестик «любой формат» */
+(function(){
+  var f=document.getElementById('detailForm'); if(!f) return;
+  var name=f.querySelector('[name="name"]'), el=f.querySelector('[name="contact"]'), msg=f.querySelector('[name="message"]');
+  if(!name||!el||!msg) return;
+  var PH='Telegram или телефон', free=false, G={'375':[2,3,2,2],'7':[3,3,2,2]};
+  window.__contactMaskOff=false;
+
+  function wrap(inp,txt){
+    var w=document.createElement('span'); w.className='field-wrap';
+    inp.parentNode.insertBefore(w,inp); w.appendChild(inp);
+    var e=document.createElement('span'); e.className='field-error'; e.textContent=txt;
+    w.appendChild(e); return e;
+  }
+  var eName=wrap(name,'Минимум 2 символа');
+  var eContact=wrap(el,'Введите корректный номер телефона или @username');
+  var eMsg=wrap(msg,'Минимум 10 символов');
+
+  function isUser(v){ return v.indexOf('@')>-1 || /[A-Za-zА-Яа-я]/.test(v); }
+  function fmt(v){
+    if(!v) return '';
+    if(isUser(v)) return v;
+    var t=v.trim();
+    if(t==='+') return '+';
+    var d=v.replace(/\D/g,'');
+    if(!d) return '';
+    if(d==='8') return '8';
+    var plus=t.charAt(0)==='+', cc, rest;
+    if(d.indexOf('375')===0){cc='375';rest=d.slice(3);}
+    else if(d.charAt(0)==='7'){cc='7';rest=d.slice(1);}
+    else if(!plus){
+      if(d.indexOf('80')===0){cc='375';rest=d.slice(2);}
+      else if(d.charAt(0)==='8'){cc='7';rest=d.slice(1);}
+      else if(d.charAt(0)==='9'){cc='7';rest=d;}
+      else {cc='375';rest=d;}
+    } else { return v; }
+    var g=G[cc],parts=[],i=0;
+    for(var k=0;k<g.length&&i<rest.length;k++){parts.push(rest.substr(i,g[k]));i+=g[k];}
+    var s='+'+cc;
+    if(parts[0]!==undefined){s+=' ('+parts[0];if(parts[0].length===g[0])s+=')';}
+    if(parts[1]!==undefined)s+=' '+parts[1];
+    if(parts[2]!==undefined)s+='-'+parts[2];
+    if(parts[3]!==undefined)s+='-'+parts[3];
+    return s;
+  }
+  function apply(){
+    if(free||isUser(el.value)) return;
+    var old=el.value, pos=el.selectionStart||old.length, atEnd=pos>=old.length;
+    var out=fmt(old);
+    if(out===el.value) return;
+    el.value=out;
+    if(atEnd){ try{ el.setSelectionRange(out.length,out.length); }catch(e){} return; }
+    var before=old.slice(0,pos).replace(/\D/g,'').length, idx=0, c=0;
+    while(idx<out.length&&c<before){ if(/\d/.test(out.charAt(idx))) c++; idx++; }
+    try{ el.setSelectionRange(idx,idx); }catch(e){}
+  }
+
+  var clr=document.createElement('button');
+  clr.type='button'; clr.className='field-clear';
+  clr.setAttribute('aria-label','Убрать маску и ввести номер в любом формате');
+  clr.title='Убрать маску — ввести номер как удобно';
+  clr.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  el.parentNode.appendChild(clr);
+  function syncClear(){ clr.classList.toggle('show', el.value.length>0); }
+  clr.addEventListener('click',function(){ free=true; window.__contactMaskOff=true;
+    el.value=''; el.placeholder='Номер в любом формате'; el.focus(); syncClear(); });
+  el.addEventListener('input',function(){ apply(); syncClear(); });
+  el.addEventListener('change',syncClear);
+  el.addEventListener('blur',function(){
+    if(free){ if(!el.value.trim()){ free=false; window.__contactMaskOff=false; el.placeholder=PH; } return; }
+    if(isUser(el.value)) return;
+    if(/^\+?(375|7)?$/.test(el.value.trim())) el.value='';
+    else el.value=fmt(el.value);
+    syncClear();
+  });
+  el.setAttribute('autocomplete','tel');
+  syncClear();
+
+  function mark(inp,err,ok,bad){ inp.classList.remove('error','valid');
+    err.classList.remove('show');
+    if(ok) inp.classList.add('valid'); else if(bad){ inp.classList.add('error'); err.classList.add('show'); } }
+  function validate(){
+    var ok=true;
+    var nv=name.value.trim();
+    if(nv.length<2){ mark(name,eName,false,true); ok=false; } else mark(name,eName,true,false);
+    var cv=el.value.trim(), cdig=cv.replace(/\D/g,'');
+    var okC = window.__contactMaskOff
+      ? (cdig.length>=7 || (cv.indexOf('@')===0&&cv.length>=4))
+      : ((cv.indexOf('@')===0&&cv.length>=4) ||
+         (cv.indexOf('+')===0&&((cdig.indexOf('375')===0&&cdig.length===12)||(cdig.indexOf('7')===0&&cdig.length===11))));
+    if(!okC){ mark(el,eContact,false,true); ok=false; } else mark(el,eContact,true,false);
+    var mv=msg.value.trim();
+    if(mv && mv.length<10){ mark(msg,eMsg,false,true); ok=false; }
+    else mark(msg,eMsg,!!mv,false);
+    return ok;
+  }
+  var orig=window.submitDetailForm;
+  window.submitDetailForm=function(e){
+    if(!validate()){ if(e&&e.preventDefault) e.preventDefault(); return false; }
+    return orig.apply(this,arguments);
+  };
+  f.setAttribute('novalidate','');
+})();
 </script>
 </body>
 </html>'''
