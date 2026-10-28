@@ -11,7 +11,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel
 
 app = FastAPI(title="SmartBot Landing", docs_url=None, redoc_url=None)
@@ -39,6 +39,18 @@ SAFE_EXTENSIONS = {
     ".txt", ".csv", ".pdf", ".webmanifest",
     ".mp4", ".webm",
 }
+
+# Cache-Control по типу файла (SEO/perf): ассеты — долго, HTML/XML/TXT — коротко
+IMMUTABLE_EXT = {
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico",
+    ".woff", ".woff2", ".ttf", ".otf", ".mp4", ".webm",
+}
+
+
+def cache_headers(path: str) -> dict:
+    if Path(path).suffix.lower() in IMMUTABLE_EXT:
+        return {"Cache-Control": "public, max-age=2592000, stale-while-revalidate=86400"}
+    return {"Cache-Control": "public, max-age=3600, stale-while-revalidate=600"}
 
 # Файлы и папки, которые НЕ отдаём
 BLOCKED_PREFIXES = {
@@ -124,6 +136,16 @@ async def health():
 
 
 # ─── Статика ────────────────────────────────────────────────────────
+# Корректные MIME-типы (alpine python не всегда знает webp/woff2/avif)
+import mimetypes as _mimetypes
+for _ext, _mt in {
+    ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml",
+    ".woff2": "font/woff2", ".woff": "font/woff", ".webmanifest": "application/manifest+json",
+    ".mp4": "video/mp4", ".webm": "video/webm",
+}.items():
+    _mimetypes.add_type(_mt, _ext)
+
+
 def _resolve_static(path: str) -> Path:
     # Пустой путь → index.html
     if not path or path == "/":
@@ -147,15 +169,38 @@ def _resolve_static(path: str) -> Path:
     return full_path
 
 
+def _serve(path: str):
+    """Единая логика статики: index-папки + 301 на канонический URL."""
+    if ".." in path:
+        raise HTTPException(status_code=404, detail="Not found")
+    # Папка с index.html: /blog/ отдаётся, /blog → 301 на /blog/
+    if path and path.endswith("/"):
+        if (ROOT / path / "index.html").is_file():
+            fp = (ROOT / path / "index.html").resolve()
+            return FileResponse(fp, headers=cache_headers(str(fp)))
+        return RedirectResponse(url="/" + path.rstrip("/"), status_code=301)
+
+    # Слэш в конце у файла (/x.html/) → 301 без слэша
+    if path and path.endswith(".html/"):
+        return RedirectResponse(url="/" + path.rstrip("/"), status_code=301)
+
+    # Путь без слэша, но это папка с index.html → 301 на вариант со слэшем
+    if path and (ROOT / path).is_dir() and (ROOT / path / "index.html").is_file():
+        return RedirectResponse(url="/" + path + "/", status_code=301)
+
+    full_path = _resolve_static(path)
+    return FileResponse(full_path, headers=cache_headers(str(full_path)))
+
+
 @app.get("/{path:path}")
 async def serve_static(path: str):
-    return FileResponse(_resolve_static(path))
+    return _serve(path)
 
 
 # HEAD для краулеров (Яндекс/Google проверяют свежесть страницы HEAD-запросом)
 @app.head("/{path:path}")
 async def serve_static_head(path: str):
-    return FileResponse(_resolve_static(path))
+    return _serve(path)
 
 
 # ─── Запуск ─────────────────────────────────────────────────────────

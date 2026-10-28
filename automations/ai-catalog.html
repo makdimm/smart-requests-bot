@@ -24,6 +24,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="canonical" href="https://smartbot.by/automations/ai-catalog.html">
+<link rel="manifest" href="/manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -119,8 +120,21 @@
   .detail-success p{color:var(--text-dim);font-size:.9rem}
   @keyframes successIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
+
+  /* --- SEO: breadcrumbs + related --- */
+  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:32px 0 0;font-size:.86rem;color:var(--text-dim)}
+  .crumbs a{color:var(--text-dim);text-decoration:none;transition:color .2s}
+  .crumbs a:hover{color:var(--accent)}
+  .crumbs .sep{opacity:.5}
+  .crumbs .cur{color:var(--text)}
+  .related{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(max-width:600px){.related{grid-template-columns:1fr}}
+  .related a{padding:12px 16px;background:var(--bg-card);border:1px solid var(--border);
+    border-radius:10px;color:var(--text);text-decoration:none;font-size:.9rem;display:flex;
+    justify-content:space-between;gap:8px;transition:border-color .2s,color .2s}
+  .related a:hover{border-color:var(--accent);color:var(--accent)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "Service", "name": "AI-каталог товаров", "description": "Фото на телефон → удаление фона → студийное фото на любом фоне. 50 фото за час.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-агентов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какие фото подходят?", "acceptedAnswer": {"@type": "Answer", "text": "Любые снимки на телефон, товар должен быть в кадре."}}, {"@type": "Question", "name": "Что делает агент?", "acceptedAnswer": {"@type": "Answer", "text": "Удаляет фон, ставит студийный фон, апскейлит до 4K, пишет описание."}}, {"@type": "Question", "name": "Сколько товаров за раз?", "acceptedAnswer": {"@type": "Answer", "text": "Пакетная обработка до 50 фото."}}, {"@type": "Question", "name": "Нужен ли фотошоп?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, всё автоматически."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "Service", "name": "AI-каталог товаров", "description": "Фото на телефон → удаление фона → студийное фото на любом фоне. 50 фото за час.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by", "@id": "https://smartbot.by/#business", "logo": "https://smartbot.by/icon-512.png", "areaServed": ["BY", "RU", "KZ"]}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-агентов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какие фото подходят?", "acceptedAnswer": {"@type": "Answer", "text": "Любые снимки на телефон, товар должен быть в кадре."}}, {"@type": "Question", "name": "Что делает агент?", "acceptedAnswer": {"@type": "Answer", "text": "Удаляет фон, ставит студийный фон, апскейлит до 4K, пишет описание."}}, {"@type": "Question", "name": "Сколько товаров за раз?", "acceptedAnswer": {"@type": "Answer", "text": "Пакетная обработка до 50 фото."}}, {"@type": "Question", "name": "Нужен ли фотошоп?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, всё автоматически."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://smartbot.by/"}, {"@type": "ListItem", "position": 2, "name": "AI-каталог товаров", "item": "https://smartbot.by/automations/ai-catalog.html"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
  (function(m,e,t,r,i,k,a){
@@ -146,7 +160,7 @@
 </head>
 <body>
 <div class="container">
-  <a href="/" class="back">← Назад к проектам</a>
+  <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">→</span><a href="/#cases">AI-решения</a><span class="sep">→</span><span class="cur">AI-каталог товаров</span></nav>
   <div class="detail-hero">
     <div class="detail-emoji"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m6 16 4-4 3.5 3.5L16 13l4 4"/><circle cx="9" cy="9.5" r="1.3"/></svg></div>
     <h1>AI-каталог товаров</h1>
@@ -199,6 +213,16 @@
       <div><b style="color:var(--text)">Сколько товаров за раз?</b><br>Пакетная обработка до 50 фото.</div>
       <div><b style="color:var(--text)">Нужен ли фотошоп?</b><br>Нет, всё автоматически.</div>
       <div><b style="color:var(--text)">Для каких площадок подходит?</b><br>Wildberries, Ozon, Lamoda, свой сайт.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span>Похожие услуги</span></h2>
+    <div class="related">
+      <a href="checkout-bot.html"><span>Чекаут-агент</span><span>→</span></a>
+      <a href="feedback-bot.html"><span>Агент сбора отзывов</span><span>→</span></a>
+      <a href="shop-bot.html"><span>Магазин в Telegram</span><span>→</span></a>
+      <a href="ai-aggregator.html"><span>Агрегатор нейронок</span><span>→</span></a>
     </div>
   </div>
 

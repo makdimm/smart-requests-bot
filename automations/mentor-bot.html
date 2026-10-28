@@ -24,6 +24,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="canonical" href="https://smartbot.by/automations/mentor-bot.html">
+<link rel="manifest" href="/manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -119,8 +120,21 @@
   .detail-success p{color:var(--text-dim);font-size:.9rem}
   @keyframes successIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
+
+  /* --- SEO: breadcrumbs + related --- */
+  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:32px 0 0;font-size:.86rem;color:var(--text-dim)}
+  .crumbs a{color:var(--text-dim);text-decoration:none;transition:color .2s}
+  .crumbs a:hover{color:var(--accent)}
+  .crumbs .sep{opacity:.5}
+  .crumbs .cur{color:var(--text)}
+  .related{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(max-width:600px){.related{grid-template-columns:1fr}}
+  .related a{padding:12px 16px;background:var(--bg-card);border:1px solid var(--border);
+    border-radius:10px;color:var(--text);text-decoration:none;font-size:.9rem;display:flex;
+    justify-content:space-between;gap:8px;transition:border-color .2s,color .2s}
+  .related a:hover{border-color:var(--accent);color:var(--accent)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "Service", "name": "Агент-наставник — наставник", "description": "AI-наставник с персональным планом развития и трекингом прогресса сотрудника.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by"}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-агентов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как строится план развития?", "acceptedAnswer": {"@type": "Answer", "text": "Онбординг-оценка → AI строит план под навыки и цели."}}, {"@type": "Question", "name": "Что такое чекины?", "acceptedAnswer": {"@type": "Answer", "text": "Еженедельные вопросы и ревью прогресса в агенте."}}, {"@type": "Question", "name": "Что с рекомендациями?", "acceptedAnswer": {"@type": "Answer", "text": "AI рекомендует материалы и навыки для прокачки."}}, {"@type": "Question", "name": "Как отслеживается прогресс?", "acceptedAnswer": {"@type": "Answer", "text": "Трекинг KPI и навыков в реальном времени."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "Service", "name": "Агент-наставник — наставник", "description": "AI-наставник с персональным планом развития и трекингом прогресса сотрудника.", "provider": {"@type": "Organization", "name": "SmartBot", "url": "https://smartbot.by", "@id": "https://smartbot.by/#business", "logo": "https://smartbot.by/icon-512.png", "areaServed": ["BY", "RU", "KZ"]}, "areaServed": ["BY", "RU", "KZ"], "serviceType": "Разработка Telegram-агентов"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как строится план развития?", "acceptedAnswer": {"@type": "Answer", "text": "Онбординг-оценка → AI строит план под навыки и цели."}}, {"@type": "Question", "name": "Что такое чекины?", "acceptedAnswer": {"@type": "Answer", "text": "Еженедельные вопросы и ревью прогресса в агенте."}}, {"@type": "Question", "name": "Что с рекомендациями?", "acceptedAnswer": {"@type": "Answer", "text": "AI рекомендует материалы и навыки для прокачки."}}, {"@type": "Question", "name": "Как отслеживается прогресс?", "acceptedAnswer": {"@type": "Answer", "text": "Трекинг KPI и навыков в реальном времени."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://smartbot.by/"}, {"@type": "ListItem", "position": 2, "name": "Агент-наставник", "item": "https://smartbot.by/automations/mentor-bot.html"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
  (function(m,e,t,r,i,k,a){
@@ -146,7 +160,7 @@
 </head>
 <body>
 <div class="container">
-  <a href="/" class="back">← Назад к проектам</a>
+  <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">→</span><a href="/#cases">AI-решения</a><span class="sep">→</span><span class="cur">Агент-наставник</span></nav>
   <div class="detail-hero">
     <div class="detail-emoji"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3.8V7M12 17v3.2M3.8 12H7M17 12h3.2"/></svg></div>
     <h1>Агент-наставник</h1>
@@ -199,6 +213,16 @@
       <div><b style="color:var(--text)">Что с рекомендациями?</b><br>AI рекомендует материалы и навыки для прокачки.</div>
       <div><b style="color:var(--text)">Как отслеживается прогресс?</b><br>Трекинг KPI и навыков в реальном времени.</div>
       <div><b style="color:var(--text)">Сколько длится адаптация?</b><br>2 недели вместо 2 месяцев с ментором.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span>Похожие услуги</span></h2>
+    <div class="related">
+      <a href="hr-bot.html"><span>Агент рекрутинга</span><span>→</span></a>
+      <a href="ai-aggregator.html"><span>Агрегатор нейронок</span><span>→</span></a>
+      <a href="ai-assistant.html"><span>AI-ассистент в Telegram</span><span>→</span></a>
+      <a href="ai-catalog.html"><span>AI-каталог товаров</span><span>→</span></a>
     </div>
   </div>
 
